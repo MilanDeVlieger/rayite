@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier Rayité · 100% Watervrije Karitéboter uit Ghana</title>
-<meta name="description" content="Atelier Rayité — Atelier de beauté naturelle. 100% watervrije, ongeraffineerde karitéboter uit Noord-Ghana met dry-touch formule, in Mango en Olijf (190 g).">
+<title>Atelier Rayité · Natuurlijke Body Moisturizer uit Ghana</title>
+<meta name="description" content="Atelier Rayité, Atelier de beauté naturelle. Natuurlijke, 100% watervrije body moisturizer op basis van ongeraffineerde karitéboter uit Noord-Ghana, in Mango en Olijf (190 g).">
 <link rel="canonical" href="https://rayite.be/">
 <link rel="icon" href="img/monogram.png" type="image/png">
 <meta name="theme-color" content="#232618">
@@ -43,6 +43,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -99,6 +100,7 @@
   }
   .backdrop {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    transform: translateZ(0);
     background:
       radial-gradient(95% 75% at 76% 18%, rgba(255,252,244,.95), rgba(246,242,233,0) 62%),
       radial-gradient(60% 55% at 15% 85%, rgba(226,211,182,.55), transparent 70%),
@@ -115,6 +117,10 @@
   .hero .copy::before {
     content: ""; position: absolute; inset: -32px -38px; z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse at 42% 48%, rgba(246,242,233,.78) 0%, rgba(246,242,233,.42) 55%, rgba(246,242,233,0) 80%);
+  }
+  .story, .scents, .benefits, .howto, .gallery, .contact {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
   }
   .story, .scents, .howto, .gallery, .contact { overflow: hidden; }
   .story::before, .scents::before, .howto::before, .gallery::before, .contact::before {
@@ -133,6 +139,7 @@
     z-index: 1; pointer-events: none;
     transition: opacity .25s linear;
   }
+  body.perf-lite #scene { display: none; }
   main { position: relative; z-index: 2; }
 
   /* Adinkra subtle luxury SVG pattern utility */
@@ -350,6 +357,28 @@
     pointer-events: none; margin-bottom: -36px;
   }
 
+  /* Static Studio Fallback (instant load on weak phones / saveData / WebGL-off) */
+  .jar-fallback {
+    display: none; position: relative; width: min(390px, 86vw); aspect-ratio: 1/1;
+    border-radius: 6px; overflow: hidden; margin: 12px auto 0;
+    border: 1px solid var(--hairline-gold); background: var(--stone);
+    box-shadow: 0 32px 64px -34px rgba(34,37,24,.45);
+  }
+  .jar-fallback img { width: 100%; height: 100%; object-fit: cover; }
+  .jar-load3d {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    background: rgba(34,37,24,.84); color: var(--ivory);
+    border: 1px solid rgba(207,169,88,.48); border-radius: 999px;
+    padding: 8px 16px; font-size: .64rem; font-weight: 500; letter-spacing: .16em;
+    text-transform: uppercase; cursor: pointer; white-space: nowrap;
+    transition: background .25s, border-color .25s;
+  }
+  .jar-load3d:hover { background: var(--gold-deep); border-color: var(--gold-bright); }
+  body.perf-lite .jar-stage { min-height: auto; cursor: default; align-items: center; }
+  body.perf-lite .jar-fallback { display: block; }
+  body.perf-lite .jar-caption,
+  body.perf-lite .inspect-bar { display: none; }
+
   /* Hero bottom editorial specs strip */
   .hero-specs {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
@@ -368,6 +397,7 @@
     .hero { min-height: auto; padding-top: 80px; padding-bottom: 44px; }
     .hero-grid { grid-template-columns: 1fr; gap: 0; }
     .jar-stage { order: -1; min-height: 35vh; margin-bottom: 12px; }
+    body.perf-lite .jar-stage { min-height: auto; margin-bottom: 24px; }
     .jar-caption { display: none; }
     .hero .copy { text-align: center; margin: 0 auto; }
     .hero .eyebrow { justify-content: center; }
@@ -376,6 +406,15 @@
     .variants, .inspect-bar, .hero-ctas { justify-content: center; }
     .inspect-hint { width: 100%; text-align: center; margin-left: 0; }
     .hero-specs { grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+    /* Eliminate GPU-heavy real-time blur on mobile scroll */
+    nav.solid, .variants button, .scent-card, .gallery-label, .mobile-drawer, .jar-caption {
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    }
+    nav.solid { background: rgba(246, 242, 233, .98); }
+    .scent-card { background: rgba(246, 242, 233, .97); }
+    .variants button { background: rgba(255, 255, 255, .86); }
+    .gallery-label { background: rgba(34, 37, 24, .88); }
+    .mobile-drawer { background: var(--ivory); }
   }
 
   /* Quiet Luxury Manifesto Strip */
@@ -503,7 +542,56 @@
     font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
     color: var(--muted); padding: 4px 10px; border: 1px solid var(--hairline); border-radius: 999px;
   }
-  .scent-card h3 { font-size: clamp(1.9rem, 2.8vw, 2.35rem); margin-bottom: 12px; }
+  .scent-card h3 { font-size: clamp(1.9rem, 2.8vw, 2.35rem); margin-bottom: 0; }
+  .scent-title-row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+    margin-bottom: 12px;
+  }
+  .scent-price {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.65rem, 2.4vw, 2.05rem);
+    font-weight: 500; color: var(--gold-deep); white-space: nowrap;
+  }
+  .duo-banner {
+    margin-top: clamp(24px, 3vw, 36px);
+    padding: clamp(20px, 3vw, 28px) clamp(22px, 3.5vw, 36px);
+    background: rgba(246,242,233,.92);
+    border: 1px solid var(--hairline-gold);
+    border-radius: var(--radius);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 18px;
+  }
+  .duo-banner-copy strong {
+    display: block; font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.45rem, 2.2vw, 1.85rem); font-weight: 500; color: var(--olive-deep);
+    line-height: 1.15; margin-bottom: 4px;
+  }
+  .duo-banner-copy span {
+    font-size: .88rem; color: var(--muted);
+  }
+  .duo-banner-price {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .duo-price-tag {
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .duo-price-tag .now {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2rem; font-weight: 500; color: var(--olive-deep);
+  }
+  .duo-price-tag .was {
+    font-size: .86rem; color: var(--muted); text-decoration: line-through;
+  }
+  .order-summary {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 14px 0; margin-top: 8px;
+    border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    font-size: .88rem; color: var(--muted);
+  }
+  .order-summary strong {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.7rem; font-weight: 500; color: var(--olive-deep);
+  }
   .scent-desc { color: var(--muted); font-size: .95rem; margin-bottom: 22px; }
 
   .notes-list {
@@ -592,19 +680,44 @@
   .care-note strong { color: var(--olive-deep); font-weight: 500; letter-spacing: .04em; }
   @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
 
-  /* GALERIJ — ZERO-GAP ASYMMETRIC EDITORIAL GRID */
+  /* GALERIJ: EDITORIAL POP-UP & ATELIER GRID */
   .gallery { background: var(--stone); z-index: 3; border-top: 1px solid var(--hairline); }
   .gallery-grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: clamp(14px, 2vw, 24px);
-    margin-top: 42px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(14px, 2vw, 22px);
+    margin-top: 38px;
   }
   .gallery-item { position: relative; }
-  .gallery-item.tall { grid-row: span 2; }
-  .gallery-item .frame { height: 100%; aspect-ratio: 16/10; }
-  .gallery-item.tall .frame { aspect-ratio: auto; min-height: 100%; }
+  .gallery-item.wide { grid-column: span 2; }
+  .gallery-item .frame { height: 100%; aspect-ratio: 4/3; }
+  .gallery-item.wide .frame { aspect-ratio: 16/10; }
+  .gallery-item.wide .frame img { object-position: center 34%; }
+  .gallery-item .frame img.crop-sfeer { object-position: 82% 52%; transform: scale(1.06); }
+  .gallery-item .frame:hover img.crop-sfeer { transform: scale(1.09); }
+  .gallery-video-split {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(14px, 2vw, 22px);
+    margin-top: clamp(14px, 2vw, 22px);
+    align-items: stretch;
+  }
+  .gallery-video-card { position: relative; }
+  .gallery-video-card .frame { height: 100%; background: var(--olive-deep); }
+  .gallery-video-card video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .gallery-video-card .gallery-label { top: 16px; bottom: auto; }
+  .gallery-stack {
+    display: grid; grid-template-rows: 1fr 1fr; gap: clamp(14px, 2vw, 22px);
+  }
+  .gallery-stack .gallery-item .frame { height: 100%; aspect-ratio: 16/10; }
+  .gallery-bottom-row {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: clamp(14px, 2vw, 22px); margin-top: clamp(14px, 2vw, 22px);
+  }
+  .gallery-bottom-row .gallery-item .frame { aspect-ratio: 4/5; }
+  .gallery-bottom-row .gallery-item .frame img.crop-duo { object-position: 69% center; }
   .gallery-label {
     position: absolute; left: 16px; bottom: 16px;
     background: rgba(34,37,24,.78); color: var(--ivory);
@@ -613,11 +726,15 @@
     font-size: .64rem; letter-spacing: .18em; text-transform: uppercase;
   }
   @media (max-width: 780px) {
-    .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
-    .gallery-item.tall { grid-row: auto; }
-    .gallery-item.tall .frame, .gallery-item .frame { min-height: auto; aspect-ratio: 4/3; }
-    .gallery-item.tall .frame { aspect-ratio: 1/1; }
+    .gallery-grid, .gallery-video-split, .gallery-bottom-row { grid-template-columns: 1fr; }
+    .gallery-item.wide { grid-column: auto; }
+    .gallery-item.wide .frame, .gallery-item .frame, .gallery-stack .gallery-item .frame { aspect-ratio: 4/3; }
+    .gallery-video-card .frame { aspect-ratio: 9/15; }
+    .gallery-stack { grid-template-rows: auto; }
   }
+
+  /* COMPACT VERHAAL TEASER */
+  .story-teaser-actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
 
   /* CONCIERGE & BESTELLEN */
   .contact { background: var(--ivory); z-index: 3; }
@@ -729,10 +846,10 @@
     </span>
   </a>
   <ul>
-    <li><a href="#verhaal">Atelier</a></li>
     <li><a href="#geuren">Collectie</a></li>
+    <li><a href="#galerij">In beeld</a></li>
     <li><a href="#formule">Formule</a></li>
-    <li><a href="#gebruik">Ritueel</a></li>
+    <li><a href="verhaal.html">Verhaal</a></li>
     <li><a href="#contact">Bestellen</a></li>
   </ul>
   <div class="nav-actions">
@@ -747,11 +864,10 @@
 </nav>
 
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-  <a href="#verhaal">Atelier</a>
   <a href="#geuren">Collectie</a>
-  <a href="#formule">Formule</a>
-  <a href="#gebruik">Ritueel</a>
   <a href="#galerij">In beeld</a>
+  <a href="#formule">Formule</a>
+  <a href="verhaal.html">Verhaal</a>
   <a href="#contact">Bestellen</a>
   <div class="drawer-meta">
     <a href="https://www.instagram.com/atelierrayite/" target="_blank" rel="noopener noreferrer">@atelierrayite</a>
@@ -764,9 +880,9 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="copy">
-        <span class="eyebrow">Atelier de Beauté Naturelle · Gent &amp; Ghana</span>
-        <h1>100% watervrije karitéboter, met de <i id="scentWord">zoete geur van mango</i>.</h1>
-        <p class="subcopy">Opgeklopte, ongeraffineerde karitéboter uit Noord-Ghana met een zijdezachte <em>dry-touch</em> finish. Geen water, geen vulstoffen — enkel rijke plantaardige boters en edele oliën in een tijdloze pot van 190 g.</p>
+        <span class="eyebrow">Natuurlijke Body Moisturizer · Gent &amp; Ghana</span>
+        <h1>Natuurlijke body moisturizer uit Ghana, met de <i id="scentWord">zoete geur van mango</i>.</h1>
+        <p class="subcopy">100% watervrije body moisturizer van opgeklopte, ongeraffineerde karitéboter met een zachte <em>dry-touch</em> finish. Geen water, geen vulstoffen. Puur plantaardig in 190 g.</p>
 
         <div class="controls-block">
           <div class="variants" role="group" aria-label="Kies een geurvariant">
@@ -776,17 +892,21 @@
           <div class="inspect-bar" role="group" aria-label="3D pot weergave">
             <button type="button" class="inspect-btn" id="btnSpin" aria-pressed="false">↻ 360° bekijken</button>
             <button type="button" class="inspect-btn" id="btnOpen" aria-pressed="false">↑ Pot openen</button>
-            <span class="inspect-hint">Of sleep de pot om het Adinkra-etiket rondom te bekijken</span>
+            <span class="inspect-hint">Sleep de pot om het etiket te bekijken</span>
           </div>
         </div>
 
         <div class="hero-ctas">
           <a class="btn" href="#contact">Bestel jouw pot</a>
-          <a class="btn ghost" href="#verhaal">Ontdek het atelier</a>
+          <a class="btn ghost" href="verhaal.html">Lees ons verhaal</a>
         </div>
       </div>
 
-      <div class="jar-stage" id="jarStage" aria-label="Interactieve 3D Rayité pot — sleep om te draaien">
+      <div class="jar-stage" id="jarStage" aria-label="Interactieve 3D Rayité pot, sleep om te draaien">
+        <div class="jar-fallback" id="jarFallback">
+          <img id="jarFallbackImg" src="img/mango-clean.jpg" alt="Atelier Rayité Karitéboter 190 g" decoding="async" fetchpriority="high">
+          <button type="button" class="jar-load3d" id="btnForce3d">↻ Interactieve 3D laden</button>
+        </div>
         <span class="jar-caption">Sleep 360° · Scroll om de pot te openen</span>
       </div>
     </div>
@@ -799,81 +919,16 @@
     </div>
   </section>
 
-  <!-- QUIET LUXURY MANIFESTO -->
+  <!-- MANIFESTO -->
   <div class="manifesto" aria-label="Kernwaarden van Atelier Rayité">
     <div class="manifesto-inner">
+      <span>Natuurlijke Body Moisturizer</span><span class="dot">✦</span>
       <span>100% Watervrij</span><span class="dot">✦</span>
       <span>Ongeraffineerde Karitéboter</span><span class="dot">✦</span>
-      <span>Adinkra Erfgoed</span><span class="dot">✦</span>
       <span>Dry-Touch Formule</span><span class="dot">✦</span>
-      <span>Gent — Noord-Ghana</span>
+      <span>Gent · Noord-Ghana</span>
     </div>
   </div>
-
-  <!-- VERHAAL & ADINKRA ERFGOED -->
-  <section id="verhaal" class="story">
-    <div class="wrap">
-      <div class="story-grid">
-        <div class="story-photo reveal">
-          <div class="frame">
-            <img src="img/ghana-ambacht.jpg" alt="Vrouwencoöperatie in Noord-Ghana die ongeraffineerde karitéboter met de hand verwerkt naast manden vol sheanoten" loading="lazy">
-          </div>
-          <div class="photo-caption">
-            <span>Noord-Ghana · Traditionele extractie</span>
-            <span>Korte familieketen</span>
-          </div>
-        </div>
-
-        <div class="story-panel reveal">
-          <span class="eyebrow">Het Atelier</span>
-          <h2>Van de sheaboom in Ghana tot een <i>ritueel</i> in Gent.</h2>
-          <p class="lead">In het noorden van Ghana worden wilde sheanoten al generaties lang met de hand geoogst, gekraakt en op traditionele wijze tot rijke karitéboter verwerkt door onze partner-vrouwencoöperatie.</p>
-          <p class="lead">Via een rechtstreekse familieketen brengen wij deze pure, ongeraffineerde boter zonder onnodige tussenpersonen naar Gent — opgeklopt met edele plantaardige oliën en natuurlijk pijlwortelpoeder voor een verfijnde, niet-plakkende textuur.</p>
-          <blockquote class="story-quote">“Echte luxe zit niet in water en vulstoffen, maar in eerlijke herkomst, zachte aanraking en aandacht voor elk detail.”</blockquote>
-        </div>
-      </div>
-
-      <!-- Adinkra Heritage Legend -->
-      <div class="adinkra-box adinkra-surface reveal">
-        <div class="adinkra-head">
-          <div>
-            <span class="eyebrow">Signatuur op elke pot</span>
-            <h3>Het Adinkra-monogram van Rayité</h3>
-          </div>
-          <p>Op het etiket van elke pot schittert een subtiel goudkleurig Adinkra-patroon — een eerbetoon aan de Ghanese symboliek en het vakmanschap achter onze karitéboter.</p>
-        </div>
-        <div class="adinkra-grid">
-          <div class="adinkra-card">
-            <div class="adinkra-icon" aria-hidden="true">
-              <svg viewBox="-14 -14 28 28"><path d="M-1.5,-9 C-8,-9 -11,-5 -11,-1 C-11,3 -7,6 -3,6 L-3,3.5 C-6,3.5 -8,1 -8,-1 C-8,-4 -5,-6.5 -1.5,-6.5 L-1.5,-2 L-4.5,-2 L-4.5,0.5 L-1.5,0.5 L-1.5,9 L1.5,9 C8,9 11,5 11,1 C11,-3 7,-6 3,-6 L3,-3.5 C6,-3.5 8,-1 8,1 C8,4 5,6.5 1.5,6.5 L1.5,2 L4.5,2 L4.5,-0.5 L1.5,-0.5 L1.5,-9 Z" fill="#a88c42"/></svg>
-            </div>
-            <div>
-              <h4>Gye Nyame</h4>
-              <p>Symbool van kracht, zuiverheid en eerbied voor de natuur die de sheaboom doet bloeien.</p>
-            </div>
-          </div>
-          <div class="adinkra-card">
-            <div class="adinkra-icon" aria-hidden="true">
-              <svg viewBox="-14 -14 28 32"><path d="M2,6 C-6,6 -10,0 -8,-6 C-6,-11 0,-13 4,-10 C7,-8 6,-4 3,-2 L0,-4 A2,2 0 1 0 -2,-6 C-4,-5 -4,-1 0,2 L2,4" fill="none" stroke="#a88c42" stroke-width="2"/><path d="M2,4 L8,0 M3,5 L10,3 M2,6 L9,7 M0,8 L7,10" fill="none" stroke="#a88c42" stroke-width="1.5"/><circle cx="3" cy="-4" r="1.5" fill="#a88c42"/><path d="M-2,6 L-2,11 M1,5 L1,11 M-3,11 L-1,11 M0,11 L2,11" fill="none" stroke="#a88c42" stroke-width="1.5"/></svg>
-            </div>
-            <div>
-              <h4>Sankofa</h4>
-              <p>Terugkeren naar je wortels: eeuwenoude Ghanese kennis vertaald naar hedendaagse huidverzorging.</p>
-            </div>
-          </div>
-          <div class="adinkra-card">
-            <div class="adinkra-icon" aria-hidden="true">
-              <svg viewBox="-14 -14 28 28"><path d="M0,-2 C2,-6 8,-12 11,-11 C12,-8 6,-2 2,0 C6,2 12,8 11,11 C8,12 2,6 0,2 C-2,6 -8,12 -11,11 C-12,8 -6,2 -2,0 C-6,-2 -12,-8 -11,-11 C-8,-12 -2,-6 0,-2 Z M2.5,-2.5 L6,-6 M-2.5,2.5 L-6,6 M2.5,2.5 L6,6 M-2.5,-2.5 L-6,-6" fill="none" stroke="#a88c42" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="0" r="1.5" fill="none" stroke="#a88c42" stroke-width="1.5"/></svg>
-            </div>
-            <div>
-              <h4>Bese Saka</h4>
-              <p>Teken van overvloed, verbondenheid en zorg — precies wat elke pot aan je huid en gemeenschap teruggeeft.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- DE COLLECTIE / GEUREN -->
   <section id="geuren" class="scents">
@@ -883,22 +938,25 @@
           <span class="eyebrow">De Collectie</span>
           <h2>Twee geuren, één <i>pure</i> basis.</h2>
         </div>
-        <p class="lead">Dezelfde rijke, watervrije karitéboter in twee kenmerkende signatuurgeuren. Herken ze aan het geborstelde deksel: goud voor Mango, zilver voor Olijf.</p>
+        <p class="lead">Natuurlijke body moisturizer op basis van pure karitéboter. € 35 per pot (190 g), of € 60 voor het duo.</p>
       </div>
 
       <div class="scent-grid">
         <!-- MANGO -->
         <article class="scent-card reveal">
           <div class="frame">
-            <img src="img/mango-clean.jpg" alt="Atelier Rayité Karitéboter Mango met goudkleurig deksel tussen verse mango en sheanoten op travertijn" loading="lazy">
+            <img src="img/mango-clean.jpg" alt="Atelier Rayité Karitéboter Mango met goudkleurig deksel tussen verse mango en sheanoten op travertijn" loading="lazy" decoding="async">
           </div>
           <div class="scent-body">
             <div class="scent-top">
-              <span class="scent-tag" style="color:var(--mango)">Met zoete mangogeur</span>
+              <span class="scent-tag" style="color:var(--mango)">Body Moisturizer · Zoete Mango</span>
               <span class="scent-size">190 g ℮ · Gouden deksel</span>
             </div>
-            <h3>Karitéboter Mango</h3>
-            <p class="scent-desc">Zijdezachte, ongeraffineerde karitéboter gecombineerd met mangopitboter voor diepe voeding en een zonnige, verfijnde tropische geur.</p>
+            <div class="scent-title-row">
+              <h3>Karitéboter Mango</h3>
+              <span class="scent-price">€ 35</span>
+            </div>
+            <p class="scent-desc">Natuurlijke body moisturizer van ongeraffineerde karité- en mangopitboter voor diepe voeding en een warme, zachte mangogeur.</p>
             <div class="notes-list">
               <div><span>Karakter</span><strong>Zonnig &amp; Zacht</strong></div>
               <div><span>Textuur</span><strong>Whipped Dry-Touch</strong></div>
@@ -909,7 +967,7 @@
               <p>Butyrospermum Parkii Butter, Mangifera Indica Seed Butter, Simmondsia Chinensis Seed Oil, Olea Europaea Fruit Oil, Helianthus Annuus Seed Oil, Stearic Acid, Maranta Arundinacea Root Powder, Cera Alba, Parfum, Tocopherol.</p>
             </details>
             <div class="scent-actions">
-              <button type="button" class="btn" data-select-order="Mango (190 g)">Bestel Mango</button>
+              <button type="button" class="btn" data-select-order="Mango (190 g) (€ 35)">Bestel Mango · € 35</button>
               <button type="button" class="btn ghost" data-preview-3d="mango">Bekijk in 3D</button>
             </div>
           </div>
@@ -918,15 +976,18 @@
         <!-- OLIJF -->
         <article class="scent-card reveal">
           <div class="frame">
-            <img src="img/olijf-clean.jpg" alt="Atelier Rayité Karitéboter Olijf met zilverkleurig deksel tussen olijven en sheanoten op travertijn" loading="lazy">
+            <img src="img/olijf-clean.jpg" alt="Atelier Rayité Karitéboter Olijf met zilverkleurig deksel tussen olijven en sheanoten op travertijn" loading="lazy" decoding="async">
           </div>
           <div class="scent-body">
             <div class="scent-top">
-              <span class="scent-tag" style="color:var(--olijf)">Met subtiele olijfgeur</span>
+              <span class="scent-tag" style="color:var(--olijf)">Body Moisturizer · Subtiele Olijf</span>
               <span class="scent-size">190 g ℮ · Zilveren deksel</span>
             </div>
-            <h3>Karitéboter Olijf</h3>
-            <p class="scent-desc">Hooggeconcentreerde karitéboter verrijkt met olijf- en jojobaolie voor een kalme, frisse en aardse geurbeleving — tijdloos en uniseks.</p>
+            <div class="scent-title-row">
+              <h3>Karitéboter Olijf</h3>
+              <span class="scent-price">€ 35</span>
+            </div>
+            <p class="scent-desc">Natuurlijke body moisturizer met karitéboter, olijf- en jojobaolie voor een frisse, aardse geur. Tijdloos en uniseks.</p>
             <div class="notes-list">
               <div><span>Karakter</span><strong>Subtiel &amp; Aards</strong></div>
               <div><span>Textuur</span><strong>Whipped Dry-Touch</strong></div>
@@ -937,11 +998,85 @@
               <p>Butyrospermum Parkii Butter, Olea Europaea Fruit Oil, Helianthus Annuus Seed Oil, Simmondsia Chinensis Seed Oil, Stearic Acid, Maranta Arundinacea Root Powder, Cera Alba, Parfum, Tocopherol.</p>
             </details>
             <div class="scent-actions">
-              <button type="button" class="btn" data-select-order="Olijf (190 g)">Bestel Olijf</button>
+              <button type="button" class="btn" data-select-order="Olijf (190 g) (€ 35)">Bestel Olijf · € 35</button>
               <button type="button" class="btn ghost" data-preview-3d="olijf">Bekijk in 3D</button>
             </div>
           </div>
         </article>
+      </div>
+
+      <div class="duo-banner reveal">
+        <div class="duo-banner-copy">
+          <strong>Atelier Duo: Mango + Olijf (2× 190 g)</strong>
+          <span>Beide geuren samen voor € 60 in plaats van € 70 (€ 10 voordeel).</span>
+        </div>
+        <div class="duo-banner-price">
+          <div class="duo-price-tag">
+            <span class="was">€ 70</span>
+            <span class="now">€ 60</span>
+          </div>
+          <button type="button" class="btn" data-select-order="Duo: Mango & Olijf (2x 190 g) (€ 60)">Bestel Duo · € 60</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIJ: WINTERCIRCUS POP-UP & ATELIER -->
+  <section id="galerij" class="gallery">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">Atelier in Beeld</span>
+          <h2>Van Wintercircus Gent tot <i>thuis</i>.</h2>
+        </div>
+        <p class="lead">Onze eerste pop-up in Gent, met open testers om de textuur direct op de huid te voelen.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item wide reveal">
+          <div class="frame">
+            <img src="img/wintercircus-stand.jpg" alt="Pop-up stand van Atelier Rayité op het Wintercircus in Gent met piramides van Mango en Olijf karitéboter" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="gallery-label">Wintercircus Gent · Pop-Up lancering</figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery-video-split">
+        <figure class="gallery-video-card reveal">
+          <div class="frame">
+            <video src="img/wintercircus-popup.mp4" poster="img/wintercircus-video-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Video van Atelier Rayité tijdens de Wintercircus Gent pop-up"></video>
+          </div>
+          <figcaption class="gallery-label">Wintercircus Gent · Live video</figcaption>
+        </figure>
+
+        <div class="gallery-stack">
+          <figure class="gallery-item reveal">
+            <div class="frame">
+              <img class="crop-sfeer" src="img/wintercircus-sfeer.jpg" alt="Schuine kijk op de Atelier Rayité stand met kerstlichtjes, open testers en bloemen" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="gallery-label">Wintercircus · Avondsfeer &amp; testers</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <div class="frame">
+              <img src="img/atelier-display.jpg" alt="Display van Atelier Rayité potten met gouden en zilveren deksels op marmeren dienblad" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="gallery-label">Atelier display · Mango &amp; Olijf</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="gallery-bottom-row">
+        <figure class="gallery-item reveal">
+          <div class="frame">
+            <img class="crop-duo" src="img/duo-clean.jpg" alt="De Mango en Olijf variant van Atelier Rayité op warm travertijn met verse mango en olijven" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="gallery-label">Travertijn editie · 190 g</figcaption>
+        </figure>
+        <figure class="gallery-item reveal">
+          <div class="frame">
+            <img src="img/batch1-tas-detail.jpg" alt="Close-up van de gouden Mango en zilveren Olijf potten op Ghanese Kente-stof met bloemen" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="gallery-label">Batch 1 · Goud en zilver</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -952,28 +1087,28 @@
       <div class="reveal">
         <span class="eyebrow">De Formule</span>
         <h2>Waarom <i>Atelier Rayité</i>?</h2>
-        <p class="lead">Reguliere bodybutters bestaan vaak voor 60 tot 75% uit water. Wij kiezen resoluut voor een 100% watervrije formule die direct op lichaamstemperatuur smelt.</p>
+        <p class="lead">Gewone body moisturizers bestaan vaak voor 60 tot 75% uit water. Onze natuurlijke karitéboter is 100% watervrij en smelt direct op je huid.</p>
       </div>
       <div class="benefits-grid">
         <div class="benefit-item reveal">
           <span class="benefit-num">01</span>
           <h3>100% Watervrij</h3>
-          <p>Geen verdunde emulsie of synthetische vulstoffen — elke lepel bestaat volledig uit actieve boters en edele oliën.</p>
+          <p>Enkel actieve boters en plantaardige oliën, zonder water of vulstoffen.</p>
         </div>
         <div class="benefit-item reveal">
           <span class="benefit-num">02</span>
           <h3>Dry-Touch Finish</h3>
-          <p>Dankzij natuurlijk pijlwortelpoeder (<em>Arrowroot</em>) trekt de rijke boter fluweelzacht in zonder plakkerige laag.</p>
+          <p>Natuurlijk pijlwortelpoeder zorgt dat de boter fluweelzacht intrekt zonder plaklaag.</p>
         </div>
         <div class="benefit-item reveal">
           <span class="benefit-num">03</span>
-          <h3>Rijk aan Vitamine A &amp; E</h3>
-          <p>Ongeraffineerde karitéboter, jojobaolie en natuurlijke tocoferol herstellen en beschermen de droge huidbarrière.</p>
+          <h3>Vitamine A &amp; E</h3>
+          <p>Karitéboter, jojobaolie en tocoferol voeden en beschermen een droge huid.</p>
         </div>
         <div class="benefit-item reveal">
           <span class="benefit-num">04</span>
           <h3>Direct uit Ghana</h3>
-          <p>Traceerbare kleine batches via onze vertrouwde familie- en vrouwencoöperatie in Noord-Ghana.</p>
+          <p>Kleine, traceerbare batches via onze eigen familieketen in Noord-Ghana.</p>
         </div>
       </div>
     </div>
@@ -985,61 +1120,53 @@
       <div class="reveal">
         <span class="eyebrow">Het Ritueel</span>
         <h2>Zo gebruik je <i>karitéboter</i>.</h2>
-        <p class="lead">Omdat onze formule 100% geconcentreerd en watervrij is, volstaat een kleine hoeveelheid voor een hele dag soepelheid.</p>
       </div>
       <div class="steps">
         <div class="step reveal">
           <span class="step-roman">I</span>
           <h3>Laat smelten</h3>
-          <p>Neem een kleine hoeveelheid ter grootte van een hazelnoot en wrijf zachtjes tussen je handpalmen tot de boter verandert in een zijdezachte olie.</p>
+          <p>Wrijf een klein beetje ter grootte van een hazelnoot warm tussen je handpalmen.</p>
         </div>
         <div class="step reveal">
           <span class="step-roman">II</span>
           <h3>Masseer rustig in</h3>
-          <p>Breng met langzame bewegingen aan op een licht vochtige huid, bij voorkeur direct na het douchen om het vocht optimaal vast te houden.</p>
+          <p>Breng aan op een licht vochtige huid, bij voorkeur direct na het douchen.</p>
         </div>
         <div class="step reveal">
           <span class="step-roman">III</span>
           <h3>Lichaam &amp; haar</h3>
-          <p>Ideaal voor dagelijkse verzorging van droge huid, handen, ellebogen en knieën — of als voedende afwerking op droge haarpunten.</p>
+          <p>Voor lichaam, handen, voeten, ellebogen en droge haarpunten.</p>
         </div>
       </div>
       <div class="care-note reveal">
-        <span><strong>Bewaaradvies:</strong> Koel, droog en uit direct zonlicht bewaren om de natuurlijke, luchtige textuur optimaal te behouden.</span>
+        <span><strong>Bewaaradvies:</strong> Koel, droog en uit direct zonlicht bewaren.</span>
         <span>Imported from Ghana · 12M PAO</span>
       </div>
     </div>
   </section>
 
-  <!-- GALERIJ (ZERO-GAP 3-PHOTO EDITORIAL GRID) -->
-  <section id="galerij" class="gallery">
+  <!-- COMPACTE VERHAAL TEASER -->
+  <section id="verhaal" class="story">
     <div class="wrap">
-      <div class="section-header reveal">
-        <div>
-          <span class="eyebrow">Atelier in Beeld</span>
-          <h2>Warmte, steen en <i>textuur</i>.</h2>
+      <div class="story-grid">
+        <div class="story-photo reveal">
+          <div class="frame">
+            <img src="img/ghana-ambacht.jpg" alt="Vrouwencoöperatie in Noord-Ghana die ongeraffineerde karitéboter met de hand verwerkt" loading="lazy" decoding="async">
+          </div>
+          <div class="photo-caption">
+            <span>Noord-Ghana · Vrouwencoöperatie</span>
+            <span>Korte familieketen</span>
+          </div>
         </div>
-        <p class="lead">Ontworpen om zowel op je badkamerplank als op je huid een gevoel van rust en verfijning te brengen.</p>
-      </div>
-      <div class="gallery-grid">
-        <figure class="gallery-item tall reveal">
-          <div class="frame">
-            <img src="img/duo-clean.jpg" alt="De Mango- en Olijfvariant van Atelier Rayité op warm travertijn met verse mango, olijven en ruwe karitéboter" loading="lazy">
+
+        <div class="story-panel reveal">
+          <span class="eyebrow">Ons Verhaal</span>
+          <h2>Samen met mijn tante en een <i>vrouwencoöperatie</i> in Ghana.</h2>
+          <p class="lead">Voor Atelier Rayité werk ik rechtstreeks samen met mijn tante in Ghana en een lokale vrouwencoöperatie. Samen maken we zonder tussenpersonen een pure, natuurlijke body moisturizer voor jouw dagelijkse routine in Gent.</p>
+          <div class="story-teaser-actions">
+            <a class="btn" href="verhaal.html">Lees het hele verhaal</a>
           </div>
-          <figcaption class="gallery-label">Mango &amp; Olijf · Travertijn Editie</figcaption>
-        </figure>
-        <figure class="gallery-item reveal">
-          <div class="frame">
-            <img src="img/pot-sfeer.jpg" alt="Pot Atelier Rayité karitéboter in warm avondlicht naast een gouden bloempot" loading="lazy">
-          </div>
-          <figcaption class="gallery-label">Avondritueel · Gouden Deksel</figcaption>
-        </figure>
-        <figure class="gallery-item reveal">
-          <div class="frame">
-            <img src="img/pot-duo-sfeer.jpg" alt="Beide potten van Atelier Rayité — Mango met gouden deksel en Olijf met zilveren deksel — in sfeervol licht" loading="lazy">
-          </div>
-          <figcaption class="gallery-label">Batch 1 · 190 g ℮</figcaption>
-        </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -1048,10 +1175,10 @@
   <section id="contact" class="contact">
     <div class="wrap contact-grid">
       <div class="contact-brand reveal">
-        <img class="logo" src="img/logo.png" alt="Atelier Rayité — Atelier de Beauté Naturelle">
+        <img class="logo" src="img/logo.png" alt="Atelier Rayité, Atelier de Beauté Naturelle" loading="lazy" decoding="async">
         <span class="eyebrow">Persoonlijke Service</span>
         <h2>Ervaar Rayité <i>zelf</i>.</h2>
-        <p class="lead">Wij werken met kleine, verse batches vanuit Gent. Plaats je aanvraag rechtstreeks via Instagram DM of e-mail en wij bezorgen jouw pot karitéboter zo snel mogelijk.</p>
+        <p class="lead">Kleine, verse batches vanuit Gent. Bestel rechtstreeks via Instagram DM of e-mail.</p>
         <div class="contact-meta">
           <a class="contact-row" href="https://www.instagram.com/atelierrayite/" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -1070,14 +1197,14 @@
 
       <div class="order-card reveal">
         <h3>Stel je bestelling samen</h3>
-        <p>Kies je favoriete geur en aantal — wij zetten je bericht meteen klaar voor Instagram of e-mail.</p>
+        <p>Kies je geur en aantal. We zetten je bericht meteen klaar voor Instagram of e-mail.</p>
 
         <div class="order-group">
           <span class="order-label">Variant</span>
           <div class="order-choices" id="orderChoices" role="group" aria-label="Kies bestelvariant">
-            <button type="button" class="choice-pill" data-order="Mango (190 g)" aria-pressed="true">Mango · 190 g</button>
-            <button type="button" class="choice-pill" data-order="Olijf (190 g)" aria-pressed="false">Olijf · 190 g</button>
-            <button type="button" class="choice-pill" data-order="Duo — Mango &amp; Olijf (2× 190 g)" aria-pressed="false">Duo · Mango &amp; Olijf</button>
+            <button type="button" class="choice-pill" data-order="Mango (190 g) (€ 35)" data-price="35" aria-pressed="true">Mango · € 35</button>
+            <button type="button" class="choice-pill" data-order="Olijf (190 g) (€ 35)" data-price="35" aria-pressed="false">Olijf · € 35</button>
+            <button type="button" class="choice-pill" data-order="Duo: Mango &amp; Olijf (2x 190 g) (€ 60)" data-price="60" aria-pressed="false">Duo (2× 190 g) · € 60</button>
           </div>
         </div>
 
@@ -1088,6 +1215,11 @@
             <span id="qtyValue">1</span>
             <button type="button" id="qtyPlus" aria-label="Verhoog aantal">+</button>
           </div>
+        </div>
+
+        <div class="order-summary">
+          <span id="orderSummaryLabel">1× Mango (190 g)</span>
+          <strong id="orderTotalPrice">€ 35</strong>
         </div>
 
         <div class="order-actions">
@@ -1109,16 +1241,16 @@
   <div class="footer-grid">
     <div>
       <div class="footer-brand">ATELIER RAYITÉ</div>
-      <p style="max-width:26rem;font-size:.86rem;line-height:1.65;">Atelier de Beauté Naturelle. 100% watervrije, ongeraffineerde karitéboter uit Noord-Ghana — met liefde en aandacht samengesteld voor de dagelijkse verzorging van huid en haar.</p>
+      <p style="max-width:26rem;font-size:.86rem;line-height:1.65;">Atelier de Beauté Naturelle. Natuurlijke, 100% watervrije body moisturizer op basis van ongeraffineerde karitéboter uit Noord-Ghana.</p>
     </div>
     <div class="footer-col">
       <h4>Navigatie</h4>
       <ul>
-        <li><a href="#verhaal">Het Atelier &amp; Adinkra</a></li>
         <li><a href="#geuren">Collectie (Mango &amp; Olijf)</a></li>
-        <li><a href="#formule">De Formule</a></li>
-        <li><a href="#gebruik">Het Ritueel</a></li>
         <li><a href="#galerij">In Beeld</a></li>
+        <li><a href="#formule">De Formule</a></li>
+        <li><a href="verhaal.html">Ons Verhaal &amp; Adinkra</a></li>
+        <li><a href="#contact">Bestellen</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -1136,20 +1268,28 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// ---------- UI, Navigation & Reveal ----------
+// ---------- UI, Navigation & Reveal (Zero-Reflow Scroll Throttle) ----------
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 const nav = document.getElementById('nav');
 const scrollBar = document.getElementById('scrollBar');
+let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+let chromeRaf = false;
+function refreshScrollMetrics(){
+  cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+}
 function updateChrome(){
-  nav.classList.toggle('solid', scrollY > 32);
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  scrollBar.style.width = (Math.min(1, scrollY / maxScroll) * 100).toFixed(2) + '%';
+  chromeRaf = false;
+  const y = scrollY;
+  nav.classList.toggle('solid', y > 32);
+  scrollBar.style.width = (Math.min(1, y / cachedMaxScroll) * 100).toFixed(2) + '%';
 }
 updateChrome();
-addEventListener('scroll', updateChrome, {passive:true});
+addEventListener('scroll', () => {
+  if (!chromeRaf) { chromeRaf = true; requestAnimationFrame(updateChrome); }
+}, {passive: true});
+addEventListener('resize', () => { refreshScrollMetrics(); updateChrome(); }, {passive: true});
 
 // Mobile Drawer
 const menuToggle = document.getElementById('menuToggle');
@@ -1187,7 +1327,8 @@ const VARIANTS = {
     lid: 0xd0a23e,
     seal: '#c5993b',
     sticker: '#f7f1e3',
-    butter: 0xf4e5c0
+    butter: 0xf4e5c0,
+    fallbackImg: 'img/mango-clean.jpg'
   },
   olijf: {
     word: 'subtiele geur van olijf',
@@ -1203,16 +1344,19 @@ const VARIANTS = {
     lid: 0xd1d3d0,
     seal: '#b8bbb6',
     sticker: '#f8f7f3',
-    butter: 0xf1ebd6
+    butter: 0xf1ebd6,
+    fallbackImg: 'img/olijf-clean.jpg'
   }
 };
 let current = 'mango';
 const variantBtns = document.querySelectorAll('.variants button');
+const jarFallbackImg = document.getElementById('jarFallbackImg');
 variantBtns.forEach(b => b.addEventListener('click', () => setVariant(b.dataset.variant)));
 function setVariant(v){
   current = v;
   variantBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.variant === v)));
   document.getElementById('scentWord').textContent = VARIANTS[v].word;
+  if (jarFallbackImg) jarFallbackImg.src = VARIANTS[v].fallbackImg;
   window.__jar && window.__jar.setVariant(v);
 }
 
@@ -1224,30 +1368,40 @@ document.querySelectorAll('[data-preview-3d]').forEach(btn => {
   });
 });
 
-let selectedOrder = 'Mango (190 g)';
+let selectedOrder = 'Mango (190 g) (€ 35)';
+let selectedPrice = 35;
 let qty = 1;
 const orderPills = document.querySelectorAll('.choice-pill');
 const qtyValue = document.getElementById('qtyValue');
+const orderSummaryLabel = document.getElementById('orderSummaryLabel');
+const orderTotalPrice = document.getElementById('orderTotalPrice');
 const orderEmail = document.getElementById('orderEmail');
 const orderToast = document.getElementById('orderToast');
 
 function getOrderMessage(){
-  return `Hallo Atelier Rayité! Ik wil graag bestellen:\n• Variant: ${selectedOrder}\n• Aantal: ${qty}\n\nLaat gerust weten hoe we de betaling en levering/afhaling in Gent kunnen regelen.`;
+  const total = selectedPrice * qty;
+  return `Hallo Atelier Rayité! Ik wil graag bestellen:\n• Variant: ${selectedOrder}\n• Aantal: ${qty}\n• Totaal: € ${total}\n\nLaat gerust weten hoe we de betaling en levering/afhaling in Gent kunnen regelen.`;
 }
 function syncOrderLinks(){
+  const total = selectedPrice * qty;
   qtyValue.textContent = String(qty);
-  const subject = encodeURIComponent(`Bestelling Atelier Rayité — ${qty}× ${selectedOrder}`);
+  if (orderSummaryLabel) orderSummaryLabel.textContent = `${qty}× ${selectedOrder.replace(/\s*\(€ \d+\)/, '')}`;
+  if (orderTotalPrice) orderTotalPrice.textContent = `€ ${total}`;
+  const subject = encodeURIComponent(`Bestelling Atelier Rayité: ${qty}x ${selectedOrder}`);
   const body = encodeURIComponent(getOrderMessage());
   orderEmail.href = `mailto:info@rayite.be?subject=${subject}&body=${body}`;
 }
 orderPills.forEach(p => p.addEventListener('click', () => {
   selectedOrder = p.dataset.order;
+  selectedPrice = Number(p.dataset.price || 35);
   orderPills.forEach(x => x.setAttribute('aria-pressed', String(x === p)));
   syncOrderLinks();
 }));
 document.querySelectorAll('[data-select-order]').forEach(btn => {
   btn.addEventListener('click', () => {
     selectedOrder = btn.dataset.selectOrder;
+    const match = Array.from(orderPills).find(x => x.dataset.order === selectedOrder);
+    if (match) selectedPrice = Number(match.dataset.price || 35);
     orderPills.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.order === selectedOrder)));
     syncOrderLinks();
     document.getElementById('contact').scrollIntoView({behavior: 'smooth'});
@@ -1259,26 +1413,124 @@ document.getElementById('orderInstagram').addEventListener('click', () => {
   const msg = getOrderMessage();
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(msg).catch(() => {});
-    orderToast.textContent = 'Je bestelbericht is gekopieerd — plak het direct in een DM naar @atelierrayite!';
+    orderToast.textContent = 'Je bestelbericht is gekopieerd. Plak het direct in een DM naar @atelierrayite!';
   } else {
-    orderToast.textContent = 'Instagram @atelierrayite wordt geopend — stuur ons gerust een DM met je keuze!';
+    orderToast.textContent = 'Instagram @atelierrayite wordt geopend. Stuur ons gerust een DM met je keuze!';
   }
   orderToast.classList.add('show');
   window.open('https://www.instagram.com/atelierrayite/', '_blank', 'noopener,noreferrer');
 });
 syncOrderLinks();
 
-// ---------- HIGH-DETAIL 3D RAYITÉ JAR WITH AUTHENTIC ADINKRA WRAP LABEL ----------
-(function(){
-  if (!window.THREE) return;
+// ---------- ADAPTIVE PERFORMANCE TIER & NON-BLOCKING 3D LOADER ----------
+const PERF_TIER = (function(){
+  const override = new URLSearchParams(location.search).get('perf');
+  if (override === 'high' || override === 'mobile' || override === 'lite') return override;
+  const isSmallOrTouch = innerWidth < 900 || matchMedia('(pointer: coarse)').matches;
+  const cores = navigator.hardwareConcurrency || 4;
+  const mem = navigator.deviceMemory || 4;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const hasWebGL = (function(){
+    try {
+      const c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+    } catch (e) { return false; }
+  })();
+  if (!hasWebGL || saveData || (isSmallOrTouch && (cores <= 2 || mem <= 1))) return 'lite';
+  if (isSmallOrTouch || cores <= 4 || mem <= 3) return 'mobile';
+  return 'high';
+})();
+window.__perfTier = PERF_TIER;
+
+let threeLoading = false;
+let jarInitialized = false;
+function loadThreeAndBoot(tier){
+  if (jarInitialized || threeLoading) return;
+  if (window.THREE) { initJar3D(tier); return; }
+  threeLoading = true;
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  s.async = true;
+  s.onload = () => { threeLoading = false; initJar3D(tier); };
+  s.onerror = () => { threeLoading = false; document.body.classList.add('perf-lite'); };
+  document.head.appendChild(s);
+}
+
+const btnForce3d = document.getElementById('btnForce3d');
+if (PERF_TIER === 'lite') {
+  document.body.classList.add('perf-lite');
+} else {
+  // Paint hero HTML & fonts FIRST, then boot 3D asynchronously (zero white-screen stall!)
+  requestAnimationFrame(() => setTimeout(() => loadThreeAndBoot(PERF_TIER), 16));
+}
+if (btnForce3d) {
+  btnForce3d.addEventListener('click', () => {
+    btnForce3d.textContent = '3D laden…';
+    btnForce3d.disabled = true;
+    loadThreeAndBoot('mobile');
+  });
+}
+
+// ---------- HIGH-DETAIL ADAPTIVE 3D RAYITÉ JAR WITH AUTHENTIC ADINKRA WRAP LABEL ----------
+function initJar3D(tier){
+  if (!window.THREE || jarInitialized) return;
+  jarInitialized = true;
+  const isMobileTier = tier === 'mobile';
+  const CFG = isMobileTier ? {
+    dpr: Math.min(devicePixelRatio || 1, 1.35),
+    antialias: false,
+    shadows: false,
+    shadowSize: 512,
+    tex: 384,
+    labelW: 2048, labelH: 222,
+    sticker: 512,
+    ribW: 1024, brushed: 256,
+    lathe: 64, cyl: 64,
+    threadSteps: 64, threadRadSeg: 6,
+    bRings: 24, bSegs: 64,
+    sphU: 28, sphV: 20,
+    cubeSeg: 6,
+    grainMult: 0.12,
+    aniso: 2,
+    physicalFloaters: false
+  } : {
+    dpr: Math.min(devicePixelRatio || 1, 2),
+    antialias: true,
+    shadows: true,
+    shadowSize: 1024,
+    tex: 512,
+    labelW: 4096, labelH: 444,
+    sticker: 1024,
+    ribW: 1024, brushed: 256,
+    lathe: 112, cyl: 112,
+    threadSteps: 110, threadRadSeg: 8,
+    bRings: 38, bSegs: 112,
+    sphU: 48, sphV: 36,
+    cubeSeg: 10,
+    grainMult: 0.30,
+    aniso: 6,
+    physicalFloaters: true
+  };
+
+  document.body.classList.remove('perf-lite');
   const canvas = document.getElementById('scene');
-  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true, powerPreference: 'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas, antialias: CFG.antialias, alpha: true,
+      powerPreference: isMobileTier ? 'default' : 'high-performance'
+    });
+  } catch (e) {
+    document.body.classList.add('perf-lite');
+    return;
+  }
+  renderer.setPixelRatio(CFG.dpr);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = CFG.shadows;
+  if (CFG.shadows) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const maxAniso = Math.min(CFG.aniso, renderer.capabilities.getMaxAnisotropy());
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
@@ -1308,11 +1560,13 @@ syncOrderLinks();
 
   const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.35);
   keyLight.position.set(-4.5, 8.5, 5.5);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(2048, 2048);
-  keyLight.shadow.radius = 5;
-  keyLight.shadow.bias = -0.0004;
-  Object.assign(keyLight.shadow.camera, {left: -4.2, right: 4.2, top: 4.2, bottom: -4.2, near: 1, far: 25});
+  keyLight.castShadow = CFG.shadows;
+  if (CFG.shadows) {
+    keyLight.shadow.mapSize.set(CFG.shadowSize, CFG.shadowSize);
+    keyLight.shadow.radius = 4;
+    keyLight.shadow.bias = -0.0004;
+    Object.assign(keyLight.shadow.camera, {left: -4.2, right: 4.2, top: 4.2, bottom: -4.2, near: 1, far: 25});
+  }
   scene.add(keyLight);
 
   const rimLight = new THREE.DirectionalLight(0xffdfb0, 0.55);
@@ -1343,13 +1597,13 @@ syncOrderLinks();
     color: 0xfbf9f4, roughness: 0.24, metalness: 0.02,
     clearcoat: 0.72, clearcoatRoughness: 0.18, envMapIntensity: 0.95
   });
-  const bodyMesh = new THREE.Mesh(new THREE.LatheGeometry(bodyProfile, 160), whiteJarMat);
-  bodyMesh.castShadow = true; bodyMesh.receiveShadow = true;
+  const bodyMesh = new THREE.Mesh(new THREE.LatheGeometry(bodyProfile, CFG.lathe), whiteJarMat);
+  bodyMesh.castShadow = CFG.shadows; bodyMesh.receiveShadow = CFG.shadows;
   jar.add(bodyMesh);
 
-  // True 3D helical screw thread on jar neck (2.2 smooth spiral turns)
+  // True 3D helical screw thread on jar neck (2.15 smooth spiral turns)
   const threadPts = [];
-  const turns = 2.15, steps = 160;
+  const turns = 2.15, steps = CFG.threadSteps;
   for (let i = 0; i <= steps; i++) {
     const u = i / steps;
     const ang = u * Math.PI * 2 * turns;
@@ -1358,21 +1612,20 @@ syncOrderLinks();
     threadPts.push(new THREE.Vector3(Math.cos(ang) * tr, y, Math.sin(ang) * tr));
   }
   const threadCurve = new THREE.CatmullRomCurve3(threadPts);
-  const threadMesh = new THREE.Mesh(new THREE.TubeGeometry(threadCurve, 180, 0.0155, 10, false), whiteJarMat);
+  const threadMesh = new THREE.Mesh(new THREE.TubeGeometry(threadCurve, CFG.threadSteps, 0.0155, CFG.threadRadSeg, false), whiteJarMat);
   jar.add(threadMesh);
 
   // Helper: deterministic pseudo-random so textures look natural & repeatable
   function mulberry32(seed){ return function(){ let t = seed += 0x6D2B79F5; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-  // ---------- HYPER-REALISTIC SOFT WHIPPED SHEA BUTTER INSIDE JAR (NOT LIQUID, SOFT VELVETY CREAMY PEAKS!) ----------
+  // ---------- HYPER-REALISTIC SOFT WHIPPED SHEA BUTTER INSIDE JAR (ADAPTIVE RESOLUTION) ----------
   const butterMaps = (function(){
-    const S = 1024, rng = mulberry32(77);
+    const S = CFG.tex, sc = S / 1024, rng = mulberry32(77);
     const colC = document.createElement('canvas'); colC.width = colC.height = S;
     const bmpC = document.createElement('canvas'); bmpC.width = bmpC.height = S;
     const rghC = document.createElement('canvas'); rghC.width = rghC.height = S;
     const cg = colC.getContext('2d'), bg = bmpC.getContext('2d'), rg = rghC.getContext('2d');
 
-    // Warm unrefined creamy butter base with soft radial ambient shading
     const radGr = cg.createRadialGradient(S * 0.48, S * 0.46, S * 0.04, S * 0.5, S * 0.5, S * 0.52);
     radGr.addColorStop(0, '#fbf4e1');
     radGr.addColorStop(0.55, '#f2e4c2');
@@ -1380,12 +1633,11 @@ syncOrderLinks();
     radGr.addColorStop(1, '#d9c290');
     cg.fillStyle = radGr; cg.fillRect(0, 0, S, S);
     bg.fillStyle = '#808080'; bg.fillRect(0, 0, S, S);
-    rg.fillStyle = '#d4d4d4'; rg.fillRect(0, 0, S, S); // Soft velvety matte (~0.83 roughness, NOT liquid!)
+    rg.fillStyle = '#d4d4d4'; rg.fillRect(0, 0, S, S);
 
-    // Thick whipped spatula ribbons & layered creamy folds (soft shadow troughs + pale raised peaks)
-    for (let a = 0; a < 28; a++) {
-      const startAng = (a / 28) * Math.PI * 2;
-      const thick = 14 + rng() * 26;
+    for (let a = 0; a < 24; a++) {
+      const startAng = (a / 24) * Math.PI * 2;
+      const thick = (14 + rng() * 26) * sc;
       const isHighlight = a % 2 === 0;
       cg.strokeStyle = isHighlight ? 'rgba(255,250,238,0.42)' : 'rgba(196,170,122,0.28)';
       cg.lineWidth = thick; cg.lineCap = 'round';
@@ -1396,9 +1648,9 @@ syncOrderLinks();
 
       [cg, bg, rg].forEach(ctx => {
         ctx.beginPath();
-        for (let t = 0; t <= 42; t++) {
-          const frac = t / 42;
-          const rad = 18 + frac * (S * 0.46);
+        for (let t = 0; t <= 30; t++) {
+          const frac = t / 30;
+          const rad = 18 * sc + frac * (S * 0.46);
           const ang = startAng + frac * 2.15 + Math.sin(frac * 7 + a) * 0.16;
           const px = S * 0.5 + Math.cos(ang) * rad;
           const py = S * 0.5 + Math.sin(ang) * rad;
@@ -1408,51 +1660,46 @@ syncOrderLinks();
       });
     }
 
-    // Fine butter-knife/whisk micro-ridges following the swirl
-    for (let i = 0; i < 180; i++) {
+    const ridgeCount = Math.round(140 * Math.max(0.45, CFG.grainMult * 2.5));
+    for (let i = 0; i < ridgeCount; i++) {
       const a0 = rng() * Math.PI * 2;
-      const r0 = 20 + rng() * (S * 0.42);
+      const r0 = 20 * sc + rng() * (S * 0.42);
       const span = 0.25 + rng() * 0.55;
       const hi = rng() > 0.45;
       bg.strokeStyle = hi ? 'rgba(220,220,220,0.32)' : 'rgba(55,55,55,0.28)';
-      bg.lineWidth = 2 + rng() * 4;
-      bg.beginPath();
-      bg.arc(S * 0.5, S * 0.5, r0, a0, a0 + span);
-      bg.stroke();
+      bg.lineWidth = (2 + rng() * 4) * sc;
+      bg.beginPath(); bg.arc(S * 0.5, S * 0.5, r0, a0, a0 + span); bg.stroke();
       cg.strokeStyle = hi ? 'rgba(255,252,244,0.24)' : 'rgba(188,162,115,0.18)';
-      cg.lineWidth = 2 + rng() * 3.5;
-      cg.beginPath();
-      cg.arc(S * 0.5, S * 0.5, r0, a0, a0 + span);
-      cg.stroke();
+      cg.lineWidth = (2 + rng() * 3.5) * sc;
+      cg.beginPath(); cg.arc(S * 0.5, S * 0.5, r0, a0, a0 + span); cg.stroke();
     }
 
-    // Soft velvety micro-grain & tiny whipped air-dimples (makes it read as solid soft butter, never liquid!)
-    for (let i = 0; i < 16000; i++) {
+    const grainCount = Math.round(11000 * CFG.grainMult);
+    for (let i = 0; i < grainCount; i++) {
       const x = rng() * S, y = rng() * S;
-      const rad = 0.7 + rng() * 2.1;
+      const rad = Math.max(1, (0.9 + rng() * 2.2) * sc);
       const hi = rng() > 0.48;
       const v = hi ? 155 + Math.floor(rng() * 70) : 55 + Math.floor(rng() * 65);
-      bg.fillStyle = `rgba(${v},${v},${v},0.28)`;
+      bg.fillStyle = `rgba(${v},${v},${v},0.3)`;
       bg.fillRect(x, y, rad, rad);
       if (i % 3 === 0) {
-        cg.fillStyle = hi ? 'rgba(255,252,242,0.16)' : 'rgba(195,168,120,0.14)';
-        cg.fillRect(x, y, rad * 1.1, rad * 1.1);
+        cg.fillStyle = hi ? 'rgba(255,252,242,0.18)' : 'rgba(195,168,120,0.16)';
+        cg.fillRect(x, y, rad * 1.2, rad * 1.2);
       }
-      if (i % 7 === 0) {
-        // Tiny matte micro-pores where air was whipped in
-        rg.fillStyle = 'rgba(248,248,248,0.42)';
+      if (i % 6 === 0) {
+        rg.fillStyle = 'rgba(248,248,248,0.44)';
         rg.fillRect(x, y, rad * 1.4, rad * 1.4);
       }
     }
 
-    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding; map.anisotropy = 8;
-    const bumpMap = new THREE.CanvasTexture(bmpC); bumpMap.anisotropy = 4;
+    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding; map.anisotropy = maxAniso;
+    const bumpMap = new THREE.CanvasTexture(bmpC); bumpMap.anisotropy = Math.min(2, maxAniso);
     const roughnessMap = new THREE.CanvasTexture(rghC);
     return {map, bumpMap, roughnessMap};
   })();
 
-  // High-poly sculpted whipped karitéboter dome (rich layered folds, soft peaks & natural spatula scoop!)
-  const rings = 56, segs = 168, RB = RN - 0.072;
+  // Sculpted whipped karitéboter dome (adaptive poly density)
+  const rings = CFG.bRings, segs = CFG.bSegs, RB = RN - 0.072;
   const bPos = [], bUv = [], bIdx = [];
   for (let r = 0; r <= rings; r++) {
     const fr = r / rings;
@@ -1460,19 +1707,16 @@ syncOrderLinks();
     for (let s = 0; s <= segs; s++) {
       const th = (s / segs) * Math.PI * 2;
       const x = Math.cos(th) * rad, z = Math.sin(th) * rad;
-      // Thick whipped spiral ribbons (3 primary + 5 secondary soft folds)
       const spiral1 = Math.sin(th * 3 - fr * 9.5) * 0.044 * Math.sin(fr * Math.PI);
       const spiral2 = Math.cos(th * 5 - fr * 14.0 + 0.8) * 0.018 * Math.sin(fr * Math.PI);
       const ridgeCrest = Math.pow(Math.max(0, Math.sin(th * 3 - fr * 9.5 + 0.4)), 2.2) * 0.026 * (1 - fr * 0.7);
-      // Soft off-center whipped peak + gentle scoop hollow on opposite side for artisanal realism
       const peakDist = Math.hypot(x - 0.16, z - 0.08);
       const softPeak = 0.078 * Math.exp(-peakDist * peakDist * 7.5);
       const scoopDist = Math.hypot(x + 0.36, z + 0.22);
       const scoop = -0.052 * Math.exp(-scoopDist * scoopDist * 4.8) * (1 - fr * 0.45);
-      // Subtle organic lumpy butter unevenness
       const organic = 0.009 * Math.sin(x * 13 + z * 9) * Math.cos(z * 11 - x * 7) * (1 - fr * 0.3);
       const baseDome = 0.072 * Math.pow(1 - fr * fr, 0.78);
-      const edgeLip = fr > 0.9 ? -(fr - 0.9) * 0.32 : 0; // tucks cleanly down along inner jar wall
+      const edgeLip = fr > 0.9 ? -(fr - 0.9) * 0.32 : 0;
       const y = H + 0.135 + baseDome + spiral1 + spiral2 + ridgeCrest + softPeak + scoop + organic + edgeLip;
       bPos.push(x, y, z);
       bUv.push(0.5 + (x / (RB * 2)), 0.5 + (z / (RB * 2)));
@@ -1490,46 +1734,43 @@ syncOrderLinks();
   whippedGeo.setIndex(bIdx);
   whippedGeo.computeVertexNormals();
 
-  const butterMat = new THREE.MeshPhysicalMaterial({
+  const butterMat = new THREE.MeshStandardMaterial({
     color: VARIANTS.mango.butter,
     map: butterMaps.map,
     bumpMap: butterMaps.bumpMap,
     bumpScale: 0.026,
     roughnessMap: butterMaps.roughnessMap,
-    roughness: 0.88,         // Soft matte-velvety butter — definitely NOT liquid or glossy!
+    roughness: 0.88,
     metalness: 0.0,
-    clearcoat: 0.04,         // Barely-there natural shea warmth, zero wet shine
-    clearcoatRoughness: 0.82,
     envMapIntensity: 0.55,
     side: THREE.DoubleSide
   });
   const butterMesh = new THREE.Mesh(whippedGeo, butterMat);
-  butterMesh.castShadow = true;
-  butterMesh.receiveShadow = true;
+  butterMesh.castShadow = CFG.shadows;
+  butterMesh.receiveShadow = CFG.shadows;
   jar.add(butterMesh);
 
   // ---------- AUTHENTIC 360° WRAP-AROUND LABEL WITH ALL 5 ADINKRA SYMBOLS ----------
-  // Aspect ratio 4096 x 444 (9.23:1) matches cylinder circumference (8.32) / label height (0.90) = 9.25:1 -> ZERO distortion!
   const labelCanvas = document.createElement('canvas');
-  labelCanvas.width = 4096; labelCanvas.height = 444;
+  labelCanvas.width = CFG.labelW; labelCanvas.height = CFG.labelH;
   const labelRoughCanvas = document.createElement('canvas');
-  labelRoughCanvas.width = 4096; labelRoughCanvas.height = 444;
+  labelRoughCanvas.width = CFG.labelW; labelRoughCanvas.height = CFG.labelH;
 
   const labelTex = new THREE.CanvasTexture(labelCanvas);
   labelTex.encoding = THREE.sRGBEncoding;
-  labelTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  labelTex.anisotropy = maxAniso;
 
   const labelRoughTex = new THREE.CanvasTexture(labelRoughCanvas);
-  labelRoughTex.anisotropy = 4;
+  labelRoughTex.anisotropy = Math.min(2, maxAniso);
 
   const labelMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(R + 0.0045, R + 0.0045, 0.90, 160, 1, true, Math.PI, Math.PI * 2),
+    new THREE.CylinderGeometry(R + 0.0045, R + 0.0045, 0.90, CFG.cyl, 1, true, Math.PI, Math.PI * 2),
     new THREE.MeshPhysicalMaterial({
       map: labelTex,
       roughnessMap: labelRoughTex,
       roughness: 0.65,
       metalness: 0.08,
-      clearcoat: 0.24,
+      clearcoat: isMobileTier ? 0 : 0.24,
       clearcoatRoughness: 0.36,
       envMapIntensity: 0.92
     })
@@ -1537,14 +1778,14 @@ syncOrderLinks();
   labelMesh.position.y = 0.56;
   jar.add(labelMesh);
 
-  // Exact 5 Adinkra SVG Tile from Rayité's official print label (Gye Nyame, Gye Nyame Zon, Bese Saka, Sankofa Hart, Sankofa Vogel)
-  const ADINKRA_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  // Exact 5 Adinkra SVG Tile from Rayité's official print label (plus dark roughness variant, zero ctx.filter overhead!)
+  const makeAdinkraSvg = col => `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
     <defs>
-      <g id="G1"><path d="M-1.5,-9 C-8,-9 -11,-5 -11,-1 C-11,3 -7,6 -3,6 L-3,3.5 C-6,3.5 -8,1 -8,-1 C-8,-4 -5,-6.5 -1.5,-6.5 L-1.5,-2 L-4.5,-2 L-4.5,0.5 L-1.5,0.5 L-1.5,9 L1.5,9 C8,9 11,5 11,1 C11,-3 7,-6 3,-6 L3,-3.5 C6,-3.5 8,-1 8,1 C8,4 5,6.5 1.5,6.5 L1.5,2 L4.5,2 L4.5,-0.5 L1.5,-0.5 L1.5,-9 Z" fill="#a88c42"/></g>
-      <g id="G2"><path d="M0,-14 L2.5,-12 L5.5,-13 L6.5,-10 L9.5,-9.5 L9,-6.5 L12,-4.5 L10,-2 L12,1 L9,3 L10,6 L7,7 L6.5,10 L3.5,9 L1.5,12 L-1.5,10.5 L-4.5,12 L-6,9.5 L-9,10 L-9.5,7 L-12,5 L-10.5,2 L-13,-0.5 L-10.5,-3 L-12,-6 L-9.5,-7.5 L-9,-10.5 L-6,-10 L-4.5,-13 L-1.5,-11 Z M0,-9 A9,9 0 1,0 0,9 A9,9 0 1,0 0,-9 Z" fill="#a88c42" fill-rule="evenodd"/><g transform="scale(0.6)"><use href="#G1"/></g></g>
-      <g id="F"><path d="M0,-2 C2,-6 8,-12 11,-11 C12,-8 6,-2 2,0 C6,2 12,8 11,11 C8,12 2,6 0,2 C-2,6 -8,12 -11,11 C-12,8 -6,2 -2,0 C-6,-2 -12,-8 -11,-11 C-8,-12 -2,-6 0,-2 Z M2.5,-2.5 L6,-6 M-2.5,2.5 L-6,6 M2.5,2.5 L6,6 M-2.5,-2.5 L-6,-6" fill="none" stroke="#a88c42" stroke-width="2.5" stroke-linecap="round"/><circle cx="0" cy="0" r="1.5" fill="none" stroke="#a88c42" stroke-width="1.5"/></g>
-      <g id="H"><path d="M0,-2 C-4,-8 -12,-8 -12,-1 C-12,5 -2,10 0,14 C2,10 12,5 12,-1 C12,-8 4,-8 0,-2" fill="none" stroke="#a88c42" stroke-width="2.5"/><path d="M-7,-3 C-5,-3 -5,-5 -7,-5 C-9,-5 -9,-2 -7,-2 C-4,-2 -4,-6 -7,-6 M7,-3 C5,-3 5,-5 7,-5 C9,-5 9,-2 7,-2 C4,-2 4,-6 7,-6" fill="none" stroke="#a88c42" stroke-width="1.5"/><path d="M0,14 L0,20 M0,17 C-3,17 -5,15 -4,13 C-3,11 0,13 0,13 M0,17 C3,17 5,15 4,13 C3,11 0,13 0,13 M-3,20 L3,20 L0,23 Z" fill="#a88c42" stroke="#a88c42" stroke-width="1"/></g>
-      <g id="S"><path d="M2,6 C-6,6 -10,0 -8,-6 C-6,-11 0,-13 4,-10 C7,-8 6,-4 3,-2 L0,-4 A2,2 0 1 0 -2,-6 C-4,-5 -4,-1 0,2 L2,4" fill="none" stroke="#a88c42" stroke-width="2"/><path d="M2,4 L8,0 M3,5 L10,3 M2,6 L9,7 M0,8 L7,10" fill="none" stroke="#a88c42" stroke-width="1.5"/><circle cx="3" cy="-4" r="1.5" fill="#a88c42"/><path d="M-2,6 L-2,11 M1,5 L1,11 M-3,11 L-1,11 M0,11 L2,11" fill="none" stroke="#a88c42" stroke-width="1.5"/></g>
+      <g id="G1"><path d="M-1.5,-9 C-8,-9 -11,-5 -11,-1 C-11,3 -7,6 -3,6 L-3,3.5 C-6,3.5 -8,1 -8,-1 C-8,-4 -5,-6.5 -1.5,-6.5 L-1.5,-2 L-4.5,-2 L-4.5,0.5 L-1.5,0.5 L-1.5,9 L1.5,9 C8,9 11,5 11,1 C11,-3 7,-6 3,-6 L3,-3.5 C6,-3.5 8,-1 8,1 C8,4 5,6.5 1.5,6.5 L1.5,2 L4.5,2 L4.5,-0.5 L1.5,-0.5 L1.5,-9 Z" fill="${col}"/></g>
+      <g id="G2"><path d="M0,-14 L2.5,-12 L5.5,-13 L6.5,-10 L9.5,-9.5 L9,-6.5 L12,-4.5 L10,-2 L12,1 L9,3 L10,6 L7,7 L6.5,10 L3.5,9 L1.5,12 L-1.5,10.5 L-4.5,12 L-6,9.5 L-9,10 L-9.5,7 L-12,5 L-10.5,2 L-13,-0.5 L-10.5,-3 L-12,-6 L-9.5,-7.5 L-9,-10.5 L-6,-10 L-4.5,-13 L-1.5,-11 Z M0,-9 A9,9 0 1,0 0,9 A9,9 0 1,0 0,-9 Z" fill="${col}" fill-rule="evenodd"/><g transform="scale(0.6)"><use href="#G1"/></g></g>
+      <g id="F"><path d="M0,-2 C2,-6 8,-12 11,-11 C12,-8 6,-2 2,0 C6,2 12,8 11,11 C8,12 2,6 0,2 C-2,6 -8,12 -11,11 C-12,8 -6,2 -2,0 C-6,-2 -12,-8 -11,-11 C-8,-12 -2,-6 0,-2 Z M2.5,-2.5 L6,-6 M-2.5,2.5 L-6,6 M2.5,2.5 L6,6 M-2.5,-2.5 L-6,-6" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/><circle cx="0" cy="0" r="1.5" fill="none" stroke="${col}" stroke-width="1.5"/></g>
+      <g id="H"><path d="M0,-2 C-4,-8 -12,-8 -12,-1 C-12,5 -2,10 0,14 C2,10 12,5 12,-1 C12,-8 4,-8 0,-2" fill="none" stroke="${col}" stroke-width="2.5"/><path d="M-7,-3 C-5,-3 -5,-5 -7,-5 C-9,-5 -9,-2 -7,-2 C-4,-2 -4,-6 -7,-6 M7,-3 C5,-3 5,-5 7,-5 C9,-5 9,-2 7,-2 C4,-2 4,-6 7,-6" fill="none" stroke="${col}" stroke-width="1.5"/><path d="M0,14 L0,20 M0,17 C-3,17 -5,15 -4,13 C-3,11 0,13 0,13 M0,17 C3,17 5,15 4,13 C3,11 0,13 0,13 M-3,20 L3,20 L0,23 Z" fill="${col}" stroke="${col}" stroke-width="1"/></g>
+      <g id="S"><path d="M2,6 C-6,6 -10,0 -8,-6 C-6,-11 0,-13 4,-10 C7,-8 6,-4 3,-2 L0,-4 A2,2 0 1 0 -2,-6 C-4,-5 -4,-1 0,2 L2,4" fill="none" stroke="${col}" stroke-width="2"/><path d="M2,4 L8,0 M3,5 L10,3 M2,6 L9,7 M0,8 L7,10" fill="none" stroke="${col}" stroke-width="1.5"/><circle cx="3" cy="-4" r="1.5" fill="${col}"/><path d="M-2,6 L-2,11 M1,5 L1,11 M-3,11 L-1,11 M0,11 L2,11" fill="none" stroke="${col}" stroke-width="1.5"/></g>
     </defs>
     <use href="#G1" transform="translate(0,0)"/><use href="#G1" transform="translate(120,0)"/>
     <use href="#G1" transform="translate(0,120)"/><use href="#G1" transform="translate(120,120)"/>
@@ -1555,92 +1796,87 @@ syncOrderLinks();
     <use href="#H" transform="translate(90,30) translate(0,-4) scale(0.65)"/>
     <use href="#S" transform="translate(30,90) translate(0,-2) scale(1)"/>
   </svg>`;
+  const ADINKRA_SVG = makeAdinkraSvg('#a88c42');
+  const ADINKRA_ROUGH_SVG = makeAdinkraSvg('#2e2e2e');
 
   // ---------- BRUSHED METALLIC LID WITH KNURLING, GASKET & SEALS ----------
   const lid = new THREE.Group(); jar.add(lid);
 
-  // Precision vertical knurling bump map (240 crisp grooves)
-  const ribs = document.createElement('canvas'); ribs.width = 2048; ribs.height = 16;
+  const ribs = document.createElement('canvas'); ribs.width = CFG.ribW; ribs.height = 16;
   {
-    const g = ribs.getContext('2d');
-    g.fillStyle = '#fff'; g.fillRect(0, 0, 2048, 16);
+    const g = ribs.getContext('2d'), RW = CFG.ribW;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, RW, 16);
+    const step = RW / 240, gw = 5.5 * (RW / 2048);
     for (let i = 0; i < 240; i++) {
-      const x = i * (2048 / 240);
-      const grad = g.createLinearGradient(x, 0, x + 5.5, 0);
+      const x = i * step;
+      const grad = g.createLinearGradient(x, 0, x + gw, 0);
       grad.addColorStop(0, '#fff'); grad.addColorStop(0.5, '#181818'); grad.addColorStop(1, '#fff');
-      g.fillStyle = grad; g.fillRect(x, 0, 5.5, 16);
+      g.fillStyle = grad; g.fillRect(x, 0, gw, 16);
     }
   }
   const ribTex = new THREE.CanvasTexture(ribs);
   ribTex.wrapS = THREE.RepeatWrapping;
 
-  // Radial brushed metal texture for lid crown
-  const brushed = document.createElement('canvas'); brushed.width = brushed.height = 512;
+  const brushed = document.createElement('canvas'); brushed.width = brushed.height = CFG.brushed;
   {
-    const g = brushed.getContext('2d');
-    g.fillStyle = '#888'; g.fillRect(0, 0, 512, 512);
-    for (let r = 8; r < 256; r += 1.5) {
+    const g = brushed.getContext('2d'), BS = CFG.brushed, half = BS / 2;
+    g.fillStyle = '#888'; g.fillRect(0, 0, BS, BS);
+    for (let r = 4; r < half; r += 1.5) {
       const v = 115 + Math.floor(Math.random() * 34);
       g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = 1;
-      g.beginPath(); g.arc(256, 256, r, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.arc(half, half, r, 0, Math.PI * 2); g.stroke();
     }
   }
   const brushedTex = new THREE.CanvasTexture(brushed);
 
   const metal = new THREE.MeshPhysicalMaterial({
     color: VARIANTS.mango.lid, metalness: 0.96, roughness: 0.22,
-    clearcoat: 0.45, clearcoatRoughness: 0.22, envMapIntensity: 1.35,
+    clearcoat: isMobileTier ? 0.15 : 0.45, clearcoatRoughness: 0.22, envMapIntensity: 1.35,
     bumpMap: brushedTex, bumpScale: 0.0025
   });
   const metalRibbed = new THREE.MeshPhysicalMaterial({
     color: VARIANTS.mango.lid, metalness: 0.96, roughness: 0.24,
-    clearcoat: 0.35, envMapIntensity: 1.35,
+    clearcoat: isMobileTier ? 0.1 : 0.35, envMapIntensity: 1.35,
     bumpMap: ribTex, bumpScale: 0.0085
   });
 
-  // Knurled cylinder skirt
-  const sideMesh = new THREE.Mesh(new THREE.CylinderGeometry(RL, RL, LID_H - 0.11, 180, 1, true), metalRibbed);
+  const sideMesh = new THREE.Mesh(new THREE.CylinderGeometry(RL, RL, LID_H - 0.11, CFG.cyl, 1, true), metalRibbed);
   sideMesh.position.y = 0.025 + (LID_H - 0.11) / 2;
-  sideMesh.castShadow = true;
+  sideMesh.castShadow = CFG.shadows;
   lid.add(sideMesh);
 
-  // Smooth upper polished collar band
-  const bandMesh = new THREE.Mesh(new THREE.CylinderGeometry(RL, RL, 0.085, 180, 1, true), metal);
+  const bandMesh = new THREE.Mesh(new THREE.CylinderGeometry(RL, RL, 0.085, CFG.cyl, 1, true), metal);
   bandMesh.position.y = LID_H - 0.042;
   lid.add(bandMesh);
 
-  // Chamfered crown profile
   const topProfile = [
     [RL, LID_H], [RL - 0.012, LID_H + 0.02], [RL - 0.055, LID_H + 0.028],
     [RL - 0.085, LID_H + 0.014], [RL - 0.115, LID_H + 0.009], [0, LID_H + 0.009]
   ].map(p => new THREE.Vector2(p[0], p[1]));
-  const topMesh = new THREE.Mesh(new THREE.LatheGeometry(topProfile.reverse(), 180), metal);
-  topMesh.castShadow = true;
+  const topMesh = new THREE.Mesh(new THREE.LatheGeometry(topProfile.reverse(), CFG.cyl), metal);
+  topMesh.castShadow = CFG.shadows;
   lid.add(topMesh);
 
-  // Rolled bottom lip
-  const lipMesh = new THREE.Mesh(new THREE.TorusGeometry(RL - 0.005, 0.021, 14, 180), metal);
+  const lipMesh = new THREE.Mesh(new THREE.TorusGeometry(RL - 0.005, 0.021, 10, CFG.cyl), metal);
   lipMesh.rotation.x = Math.PI / 2; lipMesh.position.y = 0.022;
   lid.add(lipMesh);
 
-  // Inner lid lining & white sealing gasket (visible when opened!)
   const innerShell = new THREE.Mesh(
-    new THREE.CylinderGeometry(RL - 0.025, RL - 0.025, LID_H - 0.04, 96, 1, true),
+    new THREE.CylinderGeometry(RL - 0.025, RL - 0.025, LID_H - 0.04, Math.min(64, CFG.cyl), 1, true),
     new THREE.MeshStandardMaterial({color: 0xd6cfc0, metalness: 0.45, roughness: 0.42, side: THREE.BackSide})
   );
   innerShell.position.y = LID_H * 0.5;
   lid.add(innerShell);
 
   const gasket = new THREE.Mesh(
-    new THREE.CircleGeometry(RL - 0.03, 96),
+    new THREE.CircleGeometry(RL - 0.03, Math.min(64, CFG.cyl)),
     new THREE.MeshStandardMaterial({color: 0xf4efe4, roughness: 0.72, side: THREE.DoubleSide})
   );
   gasket.rotation.x = Math.PI / 2; gasket.position.y = LID_H - 0.03;
   lid.add(gasket);
 
-  // Subtle metallic tamper-evident seal strips on left & right of lid shoulder (matching real jar!)
-  const sealMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf4ede0, roughness: 0.35, clearcoat: 0.6, metalness: 0.15, transparent: true, opacity: 0.88
+  const sealMat = new THREE.MeshStandardMaterial({
+    color: 0xf4ede0, roughness: 0.35, metalness: 0.15, transparent: true, opacity: 0.88
   });
   [-1, 1].forEach(dir => {
     const strip = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.19, 0.014), sealMat);
@@ -1649,31 +1885,30 @@ syncOrderLinks();
     lid.add(strip);
   });
 
-  // Top medallion sticker (crisp 1024px canvas with gold hairline ring + Adinkra accent + upright logo)
   const stickerCanvas = document.createElement('canvas');
-  stickerCanvas.width = stickerCanvas.height = 1024;
+  stickerCanvas.width = stickerCanvas.height = CFG.sticker;
   const stickerTex = new THREE.CanvasTexture(stickerCanvas);
   stickerTex.encoding = THREE.sRGBEncoding;
-  stickerTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  stickerTex.anisotropy = maxAniso;
 
   const stickerMesh = new THREE.Mesh(
-    new THREE.CircleGeometry(RL - 0.125, 128),
-    new THREE.MeshPhysicalMaterial({map: stickerTex, roughness: 0.48, clearcoat: 0.18, clearcoatRoughness: 0.4})
+    new THREE.CircleGeometry(RL - 0.125, CFG.cyl),
+    new THREE.MeshStandardMaterial({map: stickerTex, roughness: 0.48, metalness: 0.05})
   );
   stickerMesh.rotation.x = -Math.PI / 2;
   stickerMesh.position.y = LID_H + 0.013;
   lid.add(stickerMesh);
   lid.position.y = LID_Y;
 
-  // Soft feathered ambient-occlusion shadow + directional shadow catcher
-  const aoCanvas = document.createElement('canvas'); aoCanvas.width = aoCanvas.height = 512;
+  // Soft feathered ambient-occlusion shadow (0% GPU cost on mobile!) + optional directional shadow catcher
+  const aoCanvas = document.createElement('canvas'); aoCanvas.width = aoCanvas.height = 256;
   {
     const g = aoCanvas.getContext('2d');
-    const gr = g.createRadialGradient(256, 256, 40, 256, 256, 240);
-    gr.addColorStop(0, 'rgba(38,34,24,0.34)');
-    gr.addColorStop(0.55, 'rgba(38,34,24,0.14)');
+    const gr = g.createRadialGradient(128, 128, 20, 128, 128, 120);
+    gr.addColorStop(0, 'rgba(38,34,24,0.36)');
+    gr.addColorStop(0.55, 'rgba(38,34,24,0.15)');
     gr.addColorStop(1, 'rgba(38,34,24,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   }
   const aoPlane = new THREE.Mesh(
     new THREE.PlaneGeometry(4.1, 4.1),
@@ -1682,22 +1917,23 @@ syncOrderLinks();
   aoPlane.rotation.x = -Math.PI / 2; aoPlane.position.y = 0.002;
   root.add(aoPlane);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity: 0.15}));
-  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
-  root.add(ground);
+  if (CFG.shadows) {
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity: 0.15}));
+    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+    root.add(ground);
+  }
 
-  // ---------- HYPER-REALISTIC MACRO BOTANICALS (SHEA NUTS, SCORED MANGO CHEEK + JUICY CUBES, OLIVES & VEINED LEAVES) ----------
+  // ---------- ADAPTIVE MACRO BOTANICALS (SHEA NUTS, WHOLE MANGO + CUBES, LAZY OLIVES & VEINED LEAVES) ----------
   const floaters = {mango: [], olijf: [], both: []};
 
-  // 1. HYPER-REALISTIC SHEA NUT (1024x1024 macro Color + Deep Bump + Roughness + sculpted 64x48 3D ridged shell!)
+  // 1. REALISTIC SHEA NUT (Adaptive macro Color + Bump + Roughness + ridged shell)
   const sheaTextures = (function(){
-    const S = 1024, rng = mulberry32(101);
+    const S = CFG.tex, sc = S / 1024, rng = mulberry32(101);
     const colC = document.createElement('canvas'); colC.width = colC.height = S;
     const bmpC = document.createElement('canvas'); bmpC.width = bmpC.height = S;
     const rghC = document.createElement('canvas'); rghC.width = rghC.height = S;
     const cg = colC.getContext('2d'), bg = bmpC.getContext('2d'), rg = rghC.getContext('2d');
 
-    // Deep roasted chestnut / walnut-mahogany base with realistic dark poles
     const baseGr = cg.createLinearGradient(0, 0, 0, S);
     baseGr.addColorStop(0, '#2a1509');
     baseGr.addColorStop(0.18, '#4e2d18');
@@ -1709,19 +1945,18 @@ syncOrderLinks();
     bg.fillStyle = '#808080'; bg.fillRect(0, 0, S, S);
     rg.fillStyle = '#9c9c9c'; rg.fillRect(0, 0, S, S);
 
-    // Organic mottled roasted color patches across the woody shell
-    for (let i = 0; i < 42; i++) {
-      const x = rng() * S, y = rng() * S, rad = 45 + rng() * 140;
-      const pGr = cg.createRadialGradient(x, y, 8, x, y, rad);
+    for (let i = 0; i < 28; i++) {
+      const x = rng() * S, y = rng() * S, rad = (45 + rng() * 140) * sc;
+      const pGr = cg.createRadialGradient(x, y, 8 * sc, x, y, rad);
       pGr.addColorStop(0, rng() > 0.45 ? 'rgba(42,20,9,0.28)' : 'rgba(136,88,52,0.22)');
       pGr.addColorStop(1, 'rgba(0,0,0,0)');
       cg.fillStyle = pGr; cg.fillRect(0, 0, S, S);
     }
 
-    // Deep branching longitudinal woody ridges & anastomosing bark-like creases (like real shea nuts in mango-clean.jpg!)
-    for (let i = 0; i < 680; i++) {
+    const ridgeN = isMobileTier ? 220 : 420;
+    for (let i = 0; i < ridgeN; i++) {
       const x = rng() * S;
-      const w = 1.4 + rng() * 5.2;
+      const w = Math.max(1, (1.6 + rng() * 5.2) * sc);
       const dark = rng() > 0.38;
       cg.strokeStyle = dark
         ? `rgba(${22 + Math.floor(rng()*20)}, ${11 + Math.floor(rng()*12)}, ${5 + Math.floor(rng()*8)}, ${0.28 + rng()*0.44})`
@@ -1732,7 +1967,7 @@ syncOrderLinks();
       rg.strokeStyle = dark ? 'rgba(245,245,245,0.58)' : 'rgba(105,105,105,0.42)';
       rg.lineWidth = w;
 
-      const w1 = (rng() - 0.5) * 44, w2 = (rng() - 0.5) * 44;
+      const w1 = (rng() - 0.5) * 44 * sc, w2 = (rng() - 0.5) * 44 * sc;
       [cg, bg, rg].forEach(ctx => {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -1741,45 +1976,42 @@ syncOrderLinks();
       });
     }
 
-    // Cross-branching fine natural shell veins & hairline micro-cracks
-    for (let i = 0; i < 240; i++) {
+    const veinN = isMobileTier ? 90 : 180;
+    for (let i = 0; i < veinN; i++) {
       const x = rng() * S, y = rng() * S;
-      const dx = (rng() - 0.5) * 70, dy = 40 + rng() * 140;
-      cg.strokeStyle = 'rgba(28,13,6,0.34)'; cg.lineWidth = 1.2 + rng() * 1.8;
-      bg.strokeStyle = 'rgba(20,20,20,0.48)'; bg.lineWidth = 1.5 + rng() * 2;
+      const dx = (rng() - 0.5) * 70 * sc, dy = (40 + rng() * 140) * sc;
+      cg.strokeStyle = 'rgba(28,13,6,0.34)'; cg.lineWidth = Math.max(0.8, (1.2 + rng() * 1.8) * sc);
+      bg.strokeStyle = 'rgba(20,20,20,0.48)'; bg.lineWidth = Math.max(0.9, (1.5 + rng() * 2) * sc);
       [cg, bg].forEach(ctx => {
         ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + dx * 0.6, y + dy * 0.5, x + dx, y + dy); ctx.stroke();
       });
     }
 
-    // Macro woody grain pores & dry surface speckles
-    for (let i = 0; i < 9000; i++) {
-      const x = rng() * S, y = rng() * S, r = 0.8 + rng() * 2.2;
+    const poreN = Math.round(7000 * CFG.grainMult);
+    for (let i = 0; i < poreN; i++) {
+      const x = rng() * S, y = rng() * S, r = Math.max(1, (0.9 + rng() * 2.2) * sc);
       const hi = rng() > 0.52;
-      cg.fillStyle = hi ? 'rgba(175,128,84,0.14)' : 'rgba(20,9,4,0.22)';
-      cg.fillRect(x, y, r, r * 2.6);
+      cg.fillStyle = hi ? 'rgba(175,128,84,0.16)' : 'rgba(20,9,4,0.24)';
+      cg.fillRect(x, y, r, r * 2.4);
       const v = hi ? 215 : 28;
-      bg.fillStyle = `rgba(${v},${v},${v},0.22)`;
-      bg.fillRect(x, y, r, r * 2.6);
+      bg.fillStyle = `rgba(${v},${v},${v},0.24)`;
+      bg.fillRect(x, y, r, r * 2.4);
     }
 
-    // Authentic pale tan matte oval HILUM SCAR (iconic shea nut eye with raised callus rim & fibrous interior)
+    // Iconic pale tan matte oval HILUM SCAR
     cg.save(); bg.save(); rg.save();
     const hx = S * 0.52, hy = S * 0.5, rx = S * 0.165, ry = S * 0.315;
-    // Outer dark recessed groove
     cg.fillStyle = 'rgba(28,13,6,0.82)';
-    cg.beginPath(); cg.ellipse(hx, hy, rx + 16, ry + 20, 0.04, 0, Math.PI * 2); cg.fill();
+    cg.beginPath(); cg.ellipse(hx, hy, rx + 16 * sc, ry + 20 * sc, 0.04, 0, Math.PI * 2); cg.fill();
     bg.fillStyle = '#141414';
-    bg.beginPath(); bg.ellipse(hx, hy, rx + 16, ry + 20, 0.04, 0, Math.PI * 2); bg.fill();
+    bg.beginPath(); bg.ellipse(hx, hy, rx + 16 * sc, ry + 20 * sc, 0.04, 0, Math.PI * 2); bg.fill();
 
-    // Raised lighter woody rim lip
-    cg.strokeStyle = '#7e5535'; cg.lineWidth = 12;
-    cg.beginPath(); cg.ellipse(hx, hy, rx + 5, ry + 7, 0.04, 0, Math.PI * 2); cg.stroke();
-    bg.strokeStyle = '#e0e0e0'; bg.lineWidth = 12;
-    bg.beginPath(); bg.ellipse(hx, hy, rx + 5, ry + 7, 0.04, 0, Math.PI * 2); bg.stroke();
+    cg.strokeStyle = '#7e5535'; cg.lineWidth = 12 * sc;
+    cg.beginPath(); cg.ellipse(hx, hy, rx + 5 * sc, ry + 7 * sc, 0.04, 0, Math.PI * 2); cg.stroke();
+    bg.strokeStyle = '#e0e0e0'; bg.lineWidth = 12 * sc;
+    bg.beginPath(); bg.ellipse(hx, hy, rx + 5 * sc, ry + 7 * sc, 0.04, 0, Math.PI * 2); bg.stroke();
 
-    // Matte fibrous tan-ochre hilum interior
-    const hGr = cg.createRadialGradient(hx - 18, hy - 22, 22, hx, hy, ry);
+    const hGr = cg.createRadialGradient(hx - 18 * sc, hy - 22 * sc, 22 * sc, hx, hy, ry);
     hGr.addColorStop(0, '#cdb089');
     hGr.addColorStop(0.55, '#ad8a62');
     hGr.addColorStop(0.85, '#85623f');
@@ -1788,42 +2020,41 @@ syncOrderLinks();
     cg.beginPath(); cg.ellipse(hx, hy, rx, ry, 0.04, 0, Math.PI * 2); cg.fill();
     bg.fillStyle = '#5c5c5c';
     bg.beginPath(); bg.ellipse(hx, hy, rx, ry, 0.04, 0, Math.PI * 2); bg.fill();
-    rg.fillStyle = '#f2f2f2'; // ultra-matte dry hilum
-    rg.beginPath(); rg.ellipse(hx, hy, rx + 6, ry + 8, 0.04, 0, Math.PI * 2); rg.fill();
+    rg.fillStyle = '#f2f2f2';
+    rg.beginPath(); rg.ellipse(hx, hy, rx + 6 * sc, ry + 8 * sc, 0.04, 0, Math.PI * 2); rg.fill();
 
-    // Deep fibrous texture inside the hilum
     cg.clip(); bg.clip();
-    for (let i = 0; i < 280; i++) {
+    const hilumLines = isMobileTier ? 110 : 200;
+    for (let i = 0; i < hilumLines; i++) {
       const lx = hx - rx + rng() * rx * 2;
       const hi = rng() > 0.48;
       cg.strokeStyle = hi ? 'rgba(232,210,175,0.28)' : 'rgba(72,46,24,0.34)';
-      cg.lineWidth = 1.6 + rng() * 2.4;
+      cg.lineWidth = Math.max(0.8, (1.6 + rng() * 2.4) * sc);
       bg.strokeStyle = hi ? 'rgba(185,185,185,0.38)' : 'rgba(30,30,30,0.44)';
-      bg.lineWidth = 1.8 + rng() * 2.4;
+      bg.lineWidth = Math.max(0.8, (1.8 + rng() * 2.4) * sc);
       [cg, bg].forEach(ctx => {
         ctx.beginPath();
         ctx.moveTo(lx, hy - ry);
-        ctx.quadraticCurveTo(lx + (rng() - 0.5) * 24, hy, lx + (rng() - 0.5) * 18, hy + ry);
+        ctx.quadraticCurveTo(lx + (rng() - 0.5) * 24 * sc, hy, lx + (rng() - 0.5) * 18 * sc, hy + ry);
         ctx.stroke();
       });
     }
     cg.restore(); bg.restore(); rg.restore();
 
-    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding; map.anisotropy = 8;
-    const bumpMap = new THREE.CanvasTexture(bmpC); bumpMap.anisotropy = 4;
+    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding; map.anisotropy = maxAniso;
+    const bumpMap = new THREE.CanvasTexture(bmpC); bumpMap.anisotropy = Math.min(2, maxAniso);
     const roughnessMap = new THREE.CanvasTexture(rghC);
     return {map, bumpMap, roughnessMap};
   })();
 
   function createSheaNutGeo(seed){
-    const geo = new THREE.SphereGeometry(0.20, 64, 48);
+    const geo = new THREE.SphereGeometry(0.20, CFG.sphU, CFG.sphV);
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
       const r = Math.sqrt(x * x + y * y + z * z) || 1;
       const nx = x / r, ny = y / r, nz = z / r;
       const angle = Math.atan2(nz, nx);
-      // Pointed almond-ovoid nut silhouette with real 3D physical shell ridges & stem dimple
       const taper = 1 - 0.16 * Math.pow(Math.abs(ny), 1.55);
       const asymmetry = 1 + 0.09 * ny;
       const ridges = 1
@@ -1833,7 +2064,6 @@ syncOrderLinks();
       x *= 0.90 * taper * asymmetry * ridges;
       z *= 0.83 * taper * asymmetry * ridges;
       y *= 1.34;
-      // Subtle stem scar dimple at bottom pole & hilum belly flattening
       if (ny < -0.92) y += (-0.92 - ny) * 0.16;
       if (nz > 0.22) z -= (nz - 0.22) * 0.036 * (1 - ny * ny);
       pos.setXYZ(i, x, y, z);
@@ -1842,26 +2072,23 @@ syncOrderLinks();
     return geo;
   }
 
-  const sheaNutMat = new THREE.MeshPhysicalMaterial({
-    map: sheaTextures.map,
-    bumpMap: sheaTextures.bumpMap,
-    bumpScale: 0.032,
-    roughnessMap: sheaTextures.roughnessMap,
-    roughness: 0.84,
-    metalness: 0.02,
-    clearcoat: 0.16,
-    clearcoatRoughness: 0.62
+  const sheaNutMat = CFG.physicalFloaters ? new THREE.MeshPhysicalMaterial({
+    map: sheaTextures.map, bumpMap: sheaTextures.bumpMap, bumpScale: 0.032,
+    roughnessMap: sheaTextures.roughnessMap, roughness: 0.84, metalness: 0.02,
+    clearcoat: 0.16, clearcoatRoughness: 0.62
+  }) : new THREE.MeshStandardMaterial({
+    map: sheaTextures.map, bumpMap: sheaTextures.bumpMap, bumpScale: 0.032,
+    roughnessMap: sheaTextures.roughnessMap, roughness: 0.82, metalness: 0.02
   });
 
-  // 2. HYPER-REALISTIC SCULPTURAL WHOLE 3D MANGO (inspired by glossy sunset-blush mango with stem & arched leaf) + CLEAN MOIST-VELVET MANGO CUBES
+  // 2. SCULPTURAL WHOLE 3D MANGO + MOIST-VELVET MANGO CUBES (Adaptive resolution)
   const mangoTextures = (function(){
-    const S = 1024, rng = mulberry32(202);
+    const S = CFG.tex, sc = S / 1024, rng = mulberry32(202);
     const colC = document.createElement('canvas'); colC.width = colC.height = S;
     const bmpC = document.createElement('canvas'); bmpC.width = bmpC.height = S;
     const rghC = document.createElement('canvas'); rghC.width = rghC.height = S;
     const cg = colC.getContext('2d'), bg = bmpC.getContext('2d'), rg = rghC.getContext('2d');
 
-    // Moist-velvet Alphonso mango flesh for the cut cubes
     const gr = cg.createLinearGradient(0, 0, S, S);
     gr.addColorStop(0, '#ffb418');
     gr.addColorStop(0.35, '#f98f06');
@@ -1871,100 +2098,94 @@ syncOrderLinks();
     bg.fillStyle = '#808080'; bg.fillRect(0, 0, S, S);
     rg.fillStyle = '#686868'; rg.fillRect(0, 0, S, S);
 
-    for (let i = 0; i < 32; i++) {
-      const x = rng() * S, y = rng() * S, rad = 75 + rng() * 190;
-      const pGr = cg.createRadialGradient(x, y, 10, x, y, rad);
+    for (let i = 0; i < 24; i++) {
+      const x = rng() * S, y = rng() * S, rad = (75 + rng() * 190) * sc;
+      const pGr = cg.createRadialGradient(x, y, 10 * sc, x, y, rad);
       pGr.addColorStop(0, rng() > 0.45 ? 'rgba(205,72,0,0.24)' : 'rgba(255,212,68,0.28)');
       pGr.addColorStop(1, 'rgba(245,140,0,0)');
       cg.fillStyle = pGr; cg.fillRect(0, 0, S, S);
     }
-    for (let i = 0; i < 2000; i++) {
-      const x = rng() * S, y = rng() * S, len = 40 + rng() * 165;
+    const fiberN = Math.round(1400 * Math.max(0.22, CFG.grainMult * 2.2));
+    for (let i = 0; i < fiberN; i++) {
+      const x = rng() * S, y = rng() * S, len = (40 + rng() * 165) * sc;
       const hi = rng() > 0.48;
-      cg.strokeStyle = hi ? 'rgba(255,224,112,0.20)' : 'rgba(186,66,0,0.16)';
-      cg.lineWidth = 0.8 + rng() * 1.5;
-      bg.strokeStyle = hi ? 'rgba(205,205,205,0.24)' : 'rgba(54,54,54,0.22)';
-      bg.lineWidth = 1.0 + rng() * 1.5;
+      cg.strokeStyle = hi ? 'rgba(255,224,112,0.22)' : 'rgba(186,66,0,0.18)';
+      cg.lineWidth = Math.max(0.7, (0.9 + rng() * 1.5) * sc);
+      bg.strokeStyle = hi ? 'rgba(205,205,205,0.25)' : 'rgba(54,54,54,0.23)';
+      bg.lineWidth = Math.max(0.8, (1.0 + rng() * 1.5) * sc);
       [cg, bg].forEach(ctx => {
         ctx.beginPath(); ctx.moveTo(x, y);
-        ctx.quadraticCurveTo(x + len * 0.5, y + (rng() - 0.5) * 10, x + len, y + (rng() - 0.5) * 6);
+        ctx.quadraticCurveTo(x + len * 0.5, y + (rng() - 0.5) * 10 * sc, x + len, y + (rng() - 0.5) * 6 * sc);
         ctx.stroke();
       });
     }
-    for (let i = 0; i < 18000; i++) {
+    const speckN = Math.round(11000 * CFG.grainMult);
+    for (let i = 0; i < speckN; i++) {
       const x = rng() * S, y = rng() * S;
       const v = 88 + Math.floor(rng() * 84);
-      bg.fillStyle = `rgba(${v},${v},${v},0.24)`;
-      bg.fillRect(x, y, 1.8, 1.8);
+      bg.fillStyle = `rgba(${v},${v},${v},0.26)`;
+      bg.fillRect(x, y, Math.max(1, 2 * sc), Math.max(1, 2 * sc));
     }
 
-    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding; map.anisotropy = 8;
-    const bumpMap = new THREE.CanvasTexture(bmpC); bumpMap.anisotropy = 4;
+    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding; map.anisotropy = maxAniso;
+    const bumpMap = new THREE.CanvasTexture(bmpC); bumpMap.anisotropy = Math.min(2, maxAniso);
     const roughnessMap = new THREE.CanvasTexture(rghC);
     return {map, bumpMap, roughnessMap};
   })();
 
-  // Sculptural glossy sunset-blush mango skin texture (golden-yellow tip -> mango-orange shoulder -> deep crimson-coral cheek!)
   const wholeMangoSkin = (function(){
-    const S = 1024, rng = mulberry32(258);
+    const S = CFG.tex, sc = S / 1024, rng = mulberry32(258);
     const colC = document.createElement('canvas'); colC.width = colC.height = S;
     const bmpC = document.createElement('canvas'); bmpC.width = bmpC.height = S;
     const cg = colC.getContext('2d'), bg = bmpC.getContext('2d');
 
-    // Vertical gradient along mango length (y=0 stem shoulder -> y=S golden-yellow tip)
     const gr = cg.createLinearGradient(0, 0, 0, S);
-    gr.addColorStop(0.00, '#c84214'); // rich stem-shoulder coral
-    gr.addColorStop(0.20, '#f47e12'); // warm juicy orange upper shoulder
-    gr.addColorStop(0.50, '#ec3e14'); // lush sunset crimson-red cheek
-    gr.addColorStop(0.76, '#f67d10'); // glowing golden-orange lower taper
-    gr.addColorStop(1.00, '#f7d41c'); // luminous sunlit yellow beak tip!
+    gr.addColorStop(0.00, '#c84214');
+    gr.addColorStop(0.20, '#f47e12');
+    gr.addColorStop(0.50, '#ec3e14');
+    gr.addColorStop(0.76, '#f67d10');
+    gr.addColorStop(1.00, '#f7d41c');
     cg.fillStyle = gr; cg.fillRect(0, 0, S, S);
     bg.fillStyle = '#808080'; bg.fillRect(0, 0, S, S);
 
-    // Rich crimson blush glow on the plump sunlit belly cheek
     const blush = cg.createRadialGradient(S * 0.50, S * 0.54, S * 0.04, S * 0.50, S * 0.54, S * 0.36);
     blush.addColorStop(0, 'rgba(218,22,12,0.78)');
     blush.addColorStop(0.55, 'rgba(232,58,14,0.38)');
     blush.addColorStop(1, 'rgba(245,140,18,0)');
     cg.fillStyle = blush; cg.fillRect(0, 0, S, S);
 
-    // Warm sunlit golden shoulder highlight opposite the crimson blush
     const shoulder = cg.createRadialGradient(S * 0.22, S * 0.24, S * 0.03, S * 0.22, S * 0.24, S * 0.28);
     shoulder.addColorStop(0, 'rgba(255,196,42,0.58)');
     shoulder.addColorStop(1, 'rgba(255,170,25,0)');
     cg.fillStyle = shoulder; cg.fillRect(0, 0, S, S);
 
-    // Subtle natural golden mango skin lenticel micro-pores (keeps it photorealistic up close!)
-    for (let i = 0; i < 1600; i++) {
-      const x = rng() * S, y = rng() * S, r = 0.8 + rng() * 1.3;
+    const poreN = isMobileTier ? 450 : 1000;
+    for (let i = 0; i < poreN; i++) {
+      const x = rng() * S, y = rng() * S, r = Math.max(0.8, (0.9 + rng() * 1.3) * sc);
       cg.fillStyle = 'rgba(255,228,150,0.16)';
-      cg.beginPath(); cg.arc(x, y, r, 0, Math.PI * 2); cg.fill();
+      cg.fillRect(x, y, r * 1.6, r * 1.6);
       bg.fillStyle = 'rgba(112,112,112,0.22)';
-      bg.beginPath(); bg.arc(x, y, r, 0, Math.PI * 2); bg.fill();
+      bg.fillRect(x, y, r * 1.6, r * 1.6);
     }
 
-    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding; map.anisotropy = 8;
+    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding; map.anisotropy = maxAniso;
     const bumpMap = new THREE.CanvasTexture(bmpC);
     return {map, bumpMap};
   })();
 
-  const mangoFleshMat = new THREE.MeshPhysicalMaterial({
-    map: mangoTextures.map,
-    bumpMap: mangoTextures.bumpMap,
-    bumpScale: 0.013,
-    roughnessMap: mangoTextures.roughnessMap,
-    roughness: 0.36,
-    metalness: 0.0,
-    emissive: 0xc94e00,
-    emissiveIntensity: 0.14,
-    clearcoat: 0.52,
-    clearcoatRoughness: 0.24,
-    envMapIntensity: 0.95
+  const mangoFleshMat = CFG.physicalFloaters ? new THREE.MeshPhysicalMaterial({
+    map: mangoTextures.map, bumpMap: mangoTextures.bumpMap, bumpScale: 0.013,
+    roughnessMap: mangoTextures.roughnessMap, roughness: 0.36, metalness: 0.0,
+    emissive: 0xc94e00, emissiveIntensity: 0.14,
+    clearcoat: 0.52, clearcoatRoughness: 0.24, envMapIntensity: 0.95, vertexColors: true
+  }) : new THREE.MeshStandardMaterial({
+    map: mangoTextures.map, bumpMap: mangoTextures.bumpMap, bumpScale: 0.013,
+    roughnessMap: mangoTextures.roughnessMap, roughness: 0.32, metalness: 0.0,
+    emissive: 0xc94e00, emissiveIntensity: 0.14, envMapIntensity: 0.95, vertexColors: true
   });
 
-  // Clean hand-cut moist-velvet mango cube (zero dice-dots, authentic knife-cut bevels!)
   function createMangoCubeMesh(size, seed){
-    const geo = new THREE.BoxGeometry(size, size * 0.90, size * 0.95, 20, 20, 20);
+    const geo = new THREE.BoxGeometry(size, size * 0.90, size * 0.95, CFG.cubeSeg, CFG.cubeSeg, CFG.cubeSeg);
     const pos = geo.attributes.position;
     const colors = [];
     const halfX = size * 0.5, halfY = size * 0.45, halfZ = size * 0.475;
@@ -1995,25 +2216,20 @@ syncOrderLinks();
     geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     geo.computeVertexNormals();
 
-    const mat = mangoFleshMat.clone();
-    mat.vertexColors = true;
-    const cube = new THREE.Mesh(geo, mat);
-    cube.castShadow = true;
-    cube.receiveShadow = true;
+    const cube = new THREE.Mesh(geo, mangoFleshMat);
+    cube.castShadow = CFG.shadows;
+    cube.receiveShadow = CFG.shadows;
     return cube;
   }
 
-  // Whole Sculptural 3D Mango Fruit (smooth asymmetric kidney/teardrop silhouette + glossy sunset skin + woody curved stem + gracefully arched veined leaf!)
   function createWholeMango(leafGeo, leafMat){
     const group = new THREE.Group();
-
-    // 1. Asymmetric organic whole mango body (64×48 smooth kidney/teardrop form matching reference!)
-    const geo = new THREE.SphereGeometry(0.42, 64, 48);
+    const geo = new THREE.SphereGeometry(0.42, CFG.sphU, CFG.sphV);
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
       const r = Math.sqrt(x * x + y * y + z * z) || 1;
-      const ny = y / r; // +1 = stem shoulder, -1 = golden-yellow tip
+      const ny = y / r;
       const fullness = 0.86 + 0.24 * Math.sin((ny + 1) * Math.PI * 0.42) + 0.14 * ny;
       const bendX = -0.15 * Math.pow(1 - (ny + 1) * 0.5, 1.75) + 0.04 * ny;
       x = x * fullness * 0.96 + bendX;
@@ -2025,53 +2241,43 @@ syncOrderLinks();
     geo.computeVertexNormals();
 
     const fruitMat = new THREE.MeshPhysicalMaterial({
-      map: wholeMangoSkin.map,
-      bumpMap: wholeMangoSkin.bumpMap,
-      bumpScale: 0.0022,
-      roughness: 0.16,
-      metalness: 0.0,
-      clearcoat: 0.96,
-      clearcoatRoughness: 0.11,
-      envMapIntensity: 1.38
+      map: wholeMangoSkin.map, bumpMap: wholeMangoSkin.bumpMap, bumpScale: 0.0022,
+      roughness: 0.16, metalness: 0.0,
+      clearcoat: isMobileTier ? 0.55 : 0.96, clearcoatRoughness: 0.11, envMapIntensity: 1.38
     });
     const fruit = new THREE.Mesh(geo, fruitMat);
-    fruit.castShadow = true;
-    fruit.receiveShadow = true;
+    fruit.castShadow = CFG.shadows;
+    fruit.receiveShadow = CFG.shadows;
     group.add(fruit);
 
-    // 2. Sculpted curved woody brown stem rising cleanly from upper shoulder
     const stemCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.03, 0.45, 0),
       new THREE.Vector3(0.08, 0.57, 0.01),
       new THREE.Vector3(0.15, 0.67, 0.02)
     ]);
-    const stemMat = new THREE.MeshPhysicalMaterial({
-      color: 0x5c2e16, roughness: 0.40, clearcoat: 0.30, clearcoatRoughness: 0.42
-    });
-    const stemTube = new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 18, 0.036, 14, false), stemMat);
-    stemTube.castShadow = true;
+    const stemMat = new THREE.MeshStandardMaterial({color: 0x5c2e16, roughness: 0.42});
+    const stemTube = new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 12, 0.036, 10, false), stemMat);
+    stemTube.castShadow = CFG.shadows;
     group.add(stemTube);
-    const stemCap = new THREE.Mesh(new THREE.SphereGeometry(0.042, 16, 12), stemMat);
+    const stemCap = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 10), stemMat);
     stemCap.scale.set(1.05, 0.72, 1.05);
     stemCap.position.set(0.155, 0.675, 0.02);
     stemCap.rotation.z = -0.65;
     group.add(stemCap);
 
-    // 3. Gracefully arched veined emerald mango leaf curving cleanly over the upper-left shoulder (exact silhouette of reference photo!)
     if (leafGeo && leafMat) {
       const petCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(0.04, 0.49, 0.01),
         new THREE.Vector3(0.01, 0.56, 0.03),
         new THREE.Vector3(-0.06, 0.54, 0.04)
       ]);
-      group.add(new THREE.Mesh(new THREE.TubeGeometry(petCurve, 10, 0.016, 10, false), leafMat));
+      group.add(new THREE.Mesh(new THREE.TubeGeometry(petCurve, 8, 0.016, 8, false), leafMat));
 
       const leafMesh = new THREE.Mesh(leafGeo, leafMat);
       leafMesh.scale.setScalar(0.76);
       leafMesh.position.set(-0.04, 0.54, 0.04);
-      // Orient arched veined leaf sweeping gently to the left over the mango shoulder, face tilted toward viewer
       leafMesh.rotation.set(-0.28, 0.16, 1.72);
-      leafMesh.castShadow = true;
+      leafMesh.castShadow = CFG.shadows;
       group.add(leafMesh);
     }
 
@@ -2079,63 +2285,9 @@ syncOrderLinks();
     return group;
   }
 
-  // 3. REALISTIC MEDITERRANEAN OLIVES (tapered ovoid with stem dimple + lenticel botanical speckles)
-  function createOliveTextures(isDark){
-    const S = 256, rng = mulberry32(isDark ? 303 : 404);
-    const colC = document.createElement('canvas'); colC.width = colC.height = S;
-    const bmpC = document.createElement('canvas'); bmpC.width = bmpC.height = S;
-    const cg = colC.getContext('2d'), bg = bmpC.getContext('2d');
-
-    const gr = cg.createLinearGradient(0, 0, 0, S);
-    if (isDark) {
-      gr.addColorStop(0, '#1e121a'); gr.addColorStop(0.45, '#351c2b'); gr.addColorStop(0.8, '#261420'); gr.addColorStop(1, '#140b11');
-    } else {
-      gr.addColorStop(0, '#4f5e16'); gr.addColorStop(0.45, '#738525'); gr.addColorStop(0.75, '#5d6e1b'); gr.addColorStop(1, '#414f11');
-    }
-    cg.fillStyle = gr; cg.fillRect(0, 0, S, S);
-    bg.fillStyle = '#808080'; bg.fillRect(0, 0, S, S);
-
-    for (let i = 0; i < 320; i++) {
-      const x = rng() * S, y = rng() * S, r = 0.8 + rng() * 1.8;
-      cg.fillStyle = isDark ? 'rgba(98,58,82,0.22)' : 'rgba(195,205,120,0.32)';
-      cg.beginPath(); cg.arc(x, y, r, 0, Math.PI * 2); cg.fill();
-      bg.fillStyle = 'rgba(105,105,105,0.35)';
-      bg.beginPath(); bg.arc(x, y, r, 0, Math.PI * 2); bg.fill();
-    }
-    cg.fillStyle = isDark ? '#120a0d' : '#2d330c';
-    cg.fillRect(0, 0, S, 16);
-
-    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding;
-    const bumpMap = new THREE.CanvasTexture(bmpC);
-    return {map, bumpMap};
-  }
-  const greenOliveTex = createOliveTextures(false);
-  const darkOliveTex = createOliveTextures(true);
-  const oliveGeo = (function(){
-    const geo = new THREE.SphereGeometry(0.155, 36, 26);
-    const pos = geo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-      const ny = y / 0.155;
-      const dimple = ny > 0.86 ? (ny - 0.86) * 0.14 : 0;
-      const taper = 1 - 0.1 * Math.pow(Math.max(0, -ny), 2);
-      pos.setXYZ(i, x * 0.92 * taper, y * 1.32 - dimple, z * 0.92 * taper);
-    }
-    geo.computeVertexNormals();
-    return geo;
-  })();
-  const greenOliveMat = new THREE.MeshPhysicalMaterial({
-    map: greenOliveTex.map, bumpMap: greenOliveTex.bumpMap, bumpScale: 0.004,
-    roughness: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 1.3
-  });
-  const darkOliveMat = new THREE.MeshPhysicalMaterial({
-    map: darkOliveTex.map, bumpMap: darkOliveTex.bumpMap, bumpScale: 0.004,
-    roughness: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 1.35
-  });
-
-  // 4. REALISTIC VEINED BOTANICAL LEAVES
+  // 3. VEINED BOTANICAL LEAVES
   function createLeafTextures(kind){
-    const W = 256, H = 512;
+    const W = isMobileTier ? 128 : 256, H = isMobileTier ? 256 : 512, sc = W / 256;
     const colC = document.createElement('canvas'); colC.width = W; colC.height = H;
     const bmpC = document.createElement('canvas'); bmpC.width = W; bmpC.height = H;
     const cg = colC.getContext('2d'), bg = bmpC.getContext('2d');
@@ -2150,36 +2302,36 @@ syncOrderLinks();
     bg.fillStyle = '#808080'; bg.fillRect(0, 0, W, H);
 
     cg.strokeStyle = kind === 'mango' ? 'rgba(145,182,88,0.75)' : 'rgba(182,192,150,0.75)';
-    cg.lineWidth = 6;
-    cg.beginPath(); cg.moveTo(W / 2, H); cg.lineTo(W / 2, 16); cg.stroke();
-    bg.strokeStyle = '#ececec'; bg.lineWidth = 7;
-    bg.beginPath(); bg.moveTo(W / 2, H); bg.lineTo(W / 2, 16); bg.stroke();
+    cg.lineWidth = 6 * sc;
+    cg.beginPath(); cg.moveTo(W / 2, H); cg.lineTo(W / 2, 16 * sc); cg.stroke();
+    bg.strokeStyle = '#ececec'; bg.lineWidth = 7 * sc;
+    bg.beginPath(); bg.moveTo(W / 2, H); bg.lineTo(W / 2, 16 * sc); bg.stroke();
 
     const pairs = kind === 'mango' ? 14 : 11;
     for (let i = 1; i <= pairs; i++) {
-      const y0 = H - (i / (pairs + 1)) * (H - 36);
-      const y1 = y0 - (kind === 'mango' ? 42 : 28);
+      const y0 = H - (i / (pairs + 1)) * (H - 36 * sc);
+      const y1 = y0 - (kind === 'mango' ? 42 : 28) * sc;
       [-1, 1].forEach(dir => {
         cg.strokeStyle = kind === 'mango' ? 'rgba(130,168,78,0.48)' : 'rgba(170,180,140,0.38)';
-        cg.lineWidth = 2.2;
+        cg.lineWidth = 2.2 * sc;
         cg.beginPath(); cg.moveTo(W / 2, y0);
-        cg.quadraticCurveTo(W / 2 + dir * W * 0.28, y0 - 12, W / 2 + dir * W * 0.48, y1);
+        cg.quadraticCurveTo(W / 2 + dir * W * 0.28, y0 - 12 * sc, W / 2 + dir * W * 0.48, y1);
         cg.stroke();
 
-        bg.strokeStyle = 'rgba(220,220,220,0.5)'; bg.lineWidth = 2.5;
+        bg.strokeStyle = 'rgba(220,220,220,0.5)'; bg.lineWidth = 2.5 * sc;
         bg.beginPath(); bg.moveTo(W / 2, y0);
-        bg.quadraticCurveTo(W / 2 + dir * W * 0.28, y0 - 12, W / 2 + dir * W * 0.48, y1);
+        bg.quadraticCurveTo(W / 2 + dir * W * 0.28, y0 - 12 * sc, W / 2 + dir * W * 0.48, y1);
         bg.stroke();
       });
     }
 
-    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding; map.anisotropy = 4;
+    const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding; map.anisotropy = Math.min(4, maxAniso);
     const bumpMap = new THREE.CanvasTexture(bmpC);
     return {map, bumpMap};
   }
 
   function createDetailedLeafGeo(maxW, len){
-    const segU = 12, segV = 24;
+    const segU = isMobileTier ? 8 : 12, segV = isMobileTier ? 14 : 22;
     const pos = [], uvs = [], idx = [];
     for (let v = 0; v <= segV; v++) {
       const tv = v / segV;
@@ -2211,14 +2363,12 @@ syncOrderLinks();
   }
 
   const mLeafTex = createLeafTextures('mango');
-  const oLeafTex = createLeafTextures('olijf');
-  const mLeafMat = new THREE.MeshPhysicalMaterial({
+  const mLeafMat = CFG.physicalFloaters ? new THREE.MeshPhysicalMaterial({
     map: mLeafTex.map, bumpMap: mLeafTex.bumpMap, bumpScale: 0.008,
     roughness: 0.34, clearcoat: 0.45, clearcoatRoughness: 0.25, side: THREE.DoubleSide
-  });
-  const oLeafMat = new THREE.MeshPhysicalMaterial({
-    map: oLeafTex.map, bumpMap: oLeafTex.bumpMap, bumpScale: 0.006,
-    roughness: 0.48, clearcoat: 0.2, side: THREE.DoubleSide
+  }) : new THREE.MeshStandardMaterial({
+    map: mLeafTex.map, bumpMap: mLeafTex.bumpMap, bumpScale: 0.008,
+    roughness: 0.34, side: THREE.DoubleSide
   });
   const moteMat = new THREE.MeshBasicMaterial({color: 0xd9b562, transparent: true, opacity: 0.45});
 
@@ -2234,22 +2384,22 @@ syncOrderLinks();
   }
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-  // Place sculpted hyper-realistic shea nuts (angled to showcase BOTH the fibrous ridges AND the pale oval hilum eye!)
+  // Sculpted shea nuts
   [
     [V(-2.02, 0.28, 0.94), [0.35, 0.42, 1.05]],
     [V(1.52, 0.24, 1.24), [0.22, -0.58, 0.88]],
     [V(-1.38, 0.22, 1.82), [0.48, -0.22, -0.72]]
   ].forEach(([p, r], i) => {
     const nut = new THREE.Mesh(createSheaNutGeo(i * 2.1), sheaNutMat);
-    nut.castShadow = true;
+    nut.castShadow = CFG.shadows;
     addFloater('both', nut, p, r);
   });
 
   // Subtle floating golden motes
-  const moteGeo = new THREE.SphereGeometry(0.02, 10, 10);
+  const moteGeo = new THREE.SphereGeometry(0.02, 8, 8);
   [V(-1.6, 1.55, 0.7), V(1.52, 1.75, 0.35), V(1.22, 0.75, 1.4), V(-1.25, 1.9, -0.45), V(1.60, 1.2, -0.35)].forEach(p => addFloater('both', new THREE.Mesh(moteGeo, moteMat), p));
 
-  // Hero Whole Sculptural 3D Mango (upright diagonal sunset-blush fruit + stem + arched veined leaf with gentle sway!) + 3 clean moist-velvet cut mango cubes + veined leaf
+  // Hero Whole Sculptural 3D Mango + 3 clean cut cubes + veined leaf
   const mLeafGeo = createDetailedLeafGeo(0.24, 1.04);
   const heroMango = createWholeMango(mLeafGeo, mLeafMat);
   addFloater('mango', heroMango, V(-1.74, 1.44, 0.18), [0.14, 0.20, -0.46]);
@@ -2259,25 +2409,82 @@ syncOrderLinks();
     [V(-1.72, 0.72, 0.36), 0.27, [0.25, 0.55, -0.58]],
     [V(1.52, 1.56, -0.34), 0.28, [0.55, -0.42, 0.72]]
   ].forEach(([p, sz, r], i) => addFloater('mango', createMangoCubeMesh(sz, i + 1.3), p, r));
+  addFloater('mango', new THREE.Mesh(mLeafGeo, mLeafMat), V(1.48, 1.90, -0.72), [0.35, -0.45, -0.58]);
 
-  [
-    [V(1.48, 1.90, -0.72), [0.35, -0.45, -0.58]]
-  ].forEach(([p, r]) => addFloater('mango', new THREE.Mesh(mLeafGeo, mLeafMat), p, r));
-
-  // Glossy tapered Mediterranean olives + slender veined olive leaves
-  const oLeafGeo = createDetailedLeafGeo(0.12, 0.96);
-  [
-    [V(1.68, 1.52, -0.15), [0.4, 0.6, 0.8]],
-    [V(1.72, 0.74, 0.52), [-0.5, 0.9, 0.4]],
-    [V(-1.74, 1.62, -0.22), [0.7, -0.4, 0.6]],
-    [V(-1.84, 0.86, 0.22), [0.2, 0.8, -0.7]]
-  ].forEach(([p, r], i) => addFloater('olijf', new THREE.Mesh(oliveGeo, i % 2 ? darkOliveMat : greenOliveMat), p, r));
-  [
-    [V(1.56, 1.88, -0.65), [0.3, -0.5, -0.6]],
-    [V(-1.58, 1.92, -0.52), [0.4, 0.5, 0.7]],
-    [V(-1.62, 1.74, 0.18), [0.6, 0.2, 0.9]]
-  ].forEach(([p, r]) => addFloater('olijf', new THREE.Mesh(oLeafGeo, oLeafMat), p, r));
-  floaters.olijf.forEach(m => { m.userData.s = 0; m.scale.setScalar(0.001); m.visible = false; });
+  // 4. LAZY MEDITERRANEAN OLIVES (only built on demand when user selects Olijf!)
+  let olijfBuilt = false;
+  function ensureOlijfFloaters(){
+    if (olijfBuilt) return;
+    olijfBuilt = true;
+    function createOliveTextures(isDark){
+      const S = isMobileTier ? 128 : 256, rng = mulberry32(isDark ? 303 : 404);
+      const colC = document.createElement('canvas'); colC.width = colC.height = S;
+      const bmpC = document.createElement('canvas'); bmpC.width = bmpC.height = S;
+      const cg = colC.getContext('2d'), bg = bmpC.getContext('2d');
+      const gr = cg.createLinearGradient(0, 0, 0, S);
+      if (isDark) {
+        gr.addColorStop(0, '#1e121a'); gr.addColorStop(0.45, '#351c2b'); gr.addColorStop(0.8, '#261420'); gr.addColorStop(1, '#140b11');
+      } else {
+        gr.addColorStop(0, '#4f5e16'); gr.addColorStop(0.45, '#738525'); gr.addColorStop(0.75, '#5d6e1b'); gr.addColorStop(1, '#414f11');
+      }
+      cg.fillStyle = gr; cg.fillRect(0, 0, S, S);
+      bg.fillStyle = '#808080'; bg.fillRect(0, 0, S, S);
+      for (let i = 0; i < 160; i++) {
+        const x = rng() * S, y = rng() * S, r = 0.8 + rng() * 1.5;
+        cg.fillStyle = isDark ? 'rgba(98,58,82,0.22)' : 'rgba(195,205,120,0.32)';
+        cg.fillRect(x, y, r * 1.6, r * 1.6);
+        bg.fillStyle = 'rgba(105,105,105,0.35)';
+        bg.fillRect(x, y, r * 1.6, r * 1.6);
+      }
+      cg.fillStyle = isDark ? '#120a0d' : '#2d330c';
+      cg.fillRect(0, 0, S, Math.round(S * 0.06));
+      const map = new THREE.CanvasTexture(colC); map.encoding = THREE.sRGBEncoding;
+      const bumpMap = new THREE.CanvasTexture(bmpC);
+      return {map, bumpMap};
+    }
+    const greenOliveTex = createOliveTextures(false);
+    const darkOliveTex = createOliveTextures(true);
+    const oliveGeo = (function(){
+      const geo = new THREE.SphereGeometry(0.155, isMobileTier ? 20 : 32, isMobileTier ? 16 : 24);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        const ny = y / 0.155;
+        const dimple = ny > 0.86 ? (ny - 0.86) * 0.14 : 0;
+        const taper = 1 - 0.1 * Math.pow(Math.max(0, -ny), 2);
+        pos.setXYZ(i, x * 0.92 * taper, y * 1.32 - dimple, z * 0.92 * taper);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    })();
+    const mkOliveMat = tex => CFG.physicalFloaters ? new THREE.MeshPhysicalMaterial({
+      map: tex.map, bumpMap: tex.bumpMap, bumpScale: 0.004,
+      roughness: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 1.3
+    }) : new THREE.MeshStandardMaterial({
+      map: tex.map, bumpMap: tex.bumpMap, bumpScale: 0.004,
+      roughness: 0.18, metalness: 0.05, envMapIntensity: 1.3
+    });
+    const greenOliveMat = mkOliveMat(greenOliveTex);
+    const darkOliveMat = mkOliveMat(darkOliveTex);
+    const oLeafTex = createLeafTextures('olijf');
+    const oLeafMat = new THREE.MeshStandardMaterial({
+      map: oLeafTex.map, bumpMap: oLeafTex.bumpMap, bumpScale: 0.006,
+      roughness: 0.48, side: THREE.DoubleSide
+    });
+    const oLeafGeo = createDetailedLeafGeo(0.12, 0.96);
+    [
+      [V(1.68, 1.52, -0.15), [0.4, 0.6, 0.8]],
+      [V(1.72, 0.74, 0.52), [-0.5, 0.9, 0.4]],
+      [V(-1.74, 1.62, -0.22), [0.7, -0.4, 0.6]],
+      [V(-1.84, 0.86, 0.22), [0.2, 0.8, -0.7]]
+    ].forEach(([p, r], i) => addFloater('olijf', new THREE.Mesh(oliveGeo, i % 2 ? darkOliveMat : greenOliveMat), p, r));
+    [
+      [V(1.56, 1.88, -0.65), [0.3, -0.5, -0.6]],
+      [V(-1.58, 1.92, -0.52), [0.4, 0.5, 0.7]],
+      [V(-1.62, 1.74, 0.18), [0.6, 0.2, 0.9]]
+    ].forEach(([p, r]) => addFloater('olijf', new THREE.Mesh(oLeafGeo, oLeafMat), p, r));
+    floaters.olijf.forEach(m => { m.userData.s = current === 'olijf' ? 1 : 0; m.scale.setScalar(0.001); m.visible = false; });
+  }
 
   // Crisp SVG Icon Trio for Right Panel (Cruelty-Free Bunny + Recycle Triangle + 12M PAO) matching official print label
   const LABEL_ICONS_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="44" viewBox="0 0 160 44" fill="none" stroke="#4d563c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2306,9 +2513,9 @@ syncOrderLinks();
     </g>
   </svg>`;
 
-  // ---------- DRAW AUTHENTIC 3-PANEL ADINKRA LABEL & LID STICKER ----------
+  // ---------- DRAW AUTHENTIC 3-PANEL ADINKRA LABEL & LID STICKER (ZERO CTX.FILTER STALL!) ----------
   const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
-  let logoImg = null, adinkraImg = null, iconsImg = null;
+  let logoImg = null, adinkraImg = null, adinkraRoughImg = null, iconsImg = null;
 
   function wrapText(ctx, text, x, y, maxWidth, lineHeight){
     const words = text.split(' ');
@@ -2329,21 +2536,22 @@ syncOrderLinks();
 
   function drawLabel(v){
     const c = VARIANTS[v];
-    const W = labelCanvas.width, Hc = labelCanvas.height, cx = W / 2;
+    const W = 4096, Hc = 444, cx = W / 2;
+    const scX = labelCanvas.width / W, scY = labelCanvas.height / Hc;
     const g = labelCanvas.getContext('2d');
     const rg = labelRoughCanvas.getContext('2d');
+    g.setTransform(scX, 0, 0, scY, 0, 0);
+    rg.setTransform(scX, 0, 0, scY, 0, 0);
 
-    // 1. Warm cream paper base matching exact official label (#fcfaf5)
     g.fillStyle = '#fcfaf5';
     g.fillRect(0, 0, W, Hc);
     rg.fillStyle = '#c0c0c0';
     rg.fillRect(0, 0, W, Hc);
 
-    // 2. Seamless 5-Symbol ADINKRA Monogram Pattern across ALL 3 PANELS (generous bold luxury scale!)
     if (adinkraImg) {
       const tile = 276;
       g.save();
-      g.globalAlpha = 0.44; // Bold, unmistakable antique-gold Adinkra symbols under studio lighting
+      g.globalAlpha = 0.44;
       for (let x = 0; x < W; x += tile) {
         for (let y = -28; y < Hc; y += tile) {
           g.drawImage(adinkraImg, x, y, tile, tile);
@@ -2351,20 +2559,18 @@ syncOrderLinks();
       }
       g.restore();
 
-      // Matching foil gleam on roughness map so Adinkra symbols catch light as jar rotates
-      rg.save();
-      rg.globalAlpha = 0.75;
-      rg.filter = 'brightness(0.20)';
-      for (let x = 0; x < W; x += tile) {
-        for (let y = -28; y < Hc; y += tile) {
-          rg.drawImage(adinkraImg, x, y, tile, tile);
+      if (adinkraRoughImg) {
+        rg.save();
+        rg.globalAlpha = 0.72;
+        for (let x = 0; x < W; x += tile) {
+          for (let y = -28; y < Hc; y += tile) {
+            rg.drawImage(adinkraRoughImg, x, y, tile, tile);
+          }
         }
+        rg.restore();
       }
-      rg.filter = 'none';
-      rg.restore();
     }
 
-    // 3. Fine champagne-gold top/bottom borders + exact PDF 3-panel vertical dividers (30.3% | 39.4% | 30.3%)
     const leftDiv = 1242, rightDiv = 2854;
     g.fillStyle = 'rgba(168,140,66,0.48)';
     g.fillRect(0, 8, W, 2);
@@ -2376,11 +2582,10 @@ syncOrderLinks();
     rg.fillRect(0, Hc - 10, W, 2);
     rg.fillRect(leftDiv, 10, 2, Hc - 20);
     rg.fillRect(rightDiv, 10, 2, Hc - 20);
-    // Subtle wrap seam at back
     g.fillStyle = 'rgba(50,45,35,0.08)';
     g.fillRect(0, 0, 4, Hc); g.fillRect(W - 4, 0, 4, Hc);
 
-    // 4. LEFT PANEL (x = 120..1130): Exact Gebruiksaanwijzing & Bewaaradvies from PDF
+    // LEFT PANEL
     const lx = 130, lw = 1010;
     g.textAlign = 'left';
     g.fillStyle = '#a88c42';
@@ -2405,7 +2610,7 @@ syncOrderLinks();
       lx, Math.max(nextY + 62, 318), lw, 30
     );
 
-    // 5. CENTER PANEL (cx = 2048): Exact match to PDF — Logo + KARITÉBOTER + Scent + 2-line centered italic subtitle
+    // CENTER PANEL
     if (logoImg) {
       const lh = 148, lwLogo = logoImg.width * (lh / logoImg.height);
       g.drawImage(logoImg, cx - lwLogo / 2, 26, lwLogo, lh);
@@ -2436,7 +2641,7 @@ syncOrderLinks();
     g.fillText(c.descLines[0], cx, 344);
     g.fillText(c.descLines[1], cx, 376);
 
-    // 6. RIGHT PANEL (x = 2960..3970): Exact match to PDF — INCI + Bunny/Recycle/12M icons + Stacked Brand + 190G E
+    // RIGHT PANEL
     const rx = 2965, rw = 1000;
     g.textAlign = 'left';
     g.fillStyle = '#a88c42';
@@ -2449,13 +2654,11 @@ syncOrderLinks();
     g.font = '400 17.5px Montserrat, sans-serif';
     const afterInci = wrapText(g, c.inci, rx, 112, rw, 24);
 
-    // Cruelty-Free Bunny + Recycle + 12M icon trio (matching official label PDF!)
     const iconY = Math.max(afterInci + 4, 188);
     if (iconsImg) {
       g.drawImage(iconsImg, rx - 2, iconY, 268, 74);
     }
 
-    // Stacked footer block matching PDF layout
     const footY = Math.max(iconY + 104, 312);
     g.fillStyle = '#3e4b2b';
     g.font = '700 18px Montserrat, sans-serif';
@@ -2475,11 +2678,12 @@ syncOrderLinks();
 
   function drawSticker(v){
     const c = VARIANTS[v], g = stickerCanvas.getContext('2d'), S = 1024;
+    const sc = stickerCanvas.width / S;
+    g.setTransform(sc, 0, 0, sc, 0, 0);
     g.clearRect(0, 0, S, S);
     g.fillStyle = c.sticker;
     g.fillRect(0, 0, S, S);
 
-    // Subtle Adinkra ring watermark near outer rim of lid sticker
     if (adinkraImg) {
       g.save();
       g.globalAlpha = 0.16;
@@ -2495,7 +2699,6 @@ syncOrderLinks();
       g.fillRect(0, 0, S, S);
     }
 
-    // Crisp concentric champagne-gold medallion border
     g.strokeStyle = 'rgba(176,140,66,0.55)';
     g.lineWidth = 4;
     g.beginPath(); g.arc(S / 2, S / 2, S * 0.465, 0, Math.PI * 2); g.stroke();
@@ -2510,17 +2713,22 @@ syncOrderLinks();
     stickerTex.needsUpdate = true;
   }
 
-  // Load brand logo + Adinkra SVG tile + Label Icons SVG + Google fonts, then render HD textures
+  let rafId = null, running = false;
+  let fpsFrames = 0, fpsSumDt = 0, dprDowngraded = false;
+
+  // Load brand logo + Adinkra SVG tiles + Label Icons SVG + Google fonts, then render HD textures
   const adinkraUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ADINKRA_SVG);
+  const adinkraRoughUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ADINKRA_ROUGH_SVG);
   const iconsUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LABEL_ICONS_SVG);
-  drawLabel('mango'); drawSticker('mango');
+  drawLabel(current); drawSticker(current);
   Promise.all([
     loadImg('img/logo.png'),
     loadImg(adinkraUrl),
+    loadImg(adinkraRoughUrl),
     loadImg(iconsUrl),
     document.fonts ? document.fonts.ready : Promise.resolve()
-  ]).then(([l, ad, ic]) => {
-    logoImg = l; adinkraImg = ad; iconsImg = ic;
+  ]).then(([l, ad, adr, ic]) => {
+    logoImg = l; adinkraImg = ad; adinkraRoughImg = adr; iconsImg = ic;
     Promise.all([
       document.fonts && document.fonts.load('500 54px "Cinzel"'),
       document.fonts && document.fonts.load('700 22px Montserrat'),
@@ -2528,12 +2736,13 @@ syncOrderLinks();
     ].filter(Boolean)).catch(() => {}).then(() => {
       drawLabel(current);
       drawSticker(current);
+      if (running) renderer.render(scene, camera);
     });
   });
 
   // ---------- INTERACTION: 360° DRAG + QUICK INSPECT + SCROLL ----------
-  const lidTarget = new THREE.Color(VARIANTS.mango.lid);
-  const butterTarget = new THREE.Color(VARIANTS.mango.butter);
+  const lidTarget = new THREE.Color(VARIANTS[current].lid);
+  const butterTarget = new THREE.Color(VARIANTS[current].butter);
   let spinImpulse = 0;
   let autoTurntable = false;
   let forceOpen = false;
@@ -2545,18 +2754,22 @@ syncOrderLinks();
   btnSpin.addEventListener('click', () => {
     autoTurntable = !autoTurntable;
     btnSpin.setAttribute('aria-pressed', String(autoTurntable));
+    startLoop();
   });
   btnOpen.addEventListener('click', () => {
     forceOpen = !forceOpen;
     btnOpen.setAttribute('aria-pressed', String(forceOpen));
+    startLoop();
   });
 
   const jarStage = document.getElementById('jarStage');
   jarStage.addEventListener('pointerdown', e => {
     dragging = true; lastX = e.clientX; lastY = e.clientY;
     jarStage.setPointerCapture && jarStage.setPointerCapture(e.pointerId);
+    startLoop();
   });
   addEventListener('pointermove', e => {
+    if (!running && !dragging) return;
     mx = (e.clientX / innerWidth - 0.5) * 2;
     my = (e.clientY / innerHeight - 0.5) * 2;
     if (!dragging) return;
@@ -2570,12 +2783,14 @@ syncOrderLinks();
 
   window.__jar = {
     setVariant(v){
+      if (v === 'olijf') ensureOlijfFloaters();
       lidTarget.set(VARIANTS[v].lid);
       butterTarget.set(VARIANTS[v].butter);
       drawLabel(v); drawSticker(v);
       floaters.mango.forEach(m => m.userData.s = v === 'mango' ? 1 : 0);
       floaters.olijf.forEach(m => m.userData.s = v === 'olijf' ? 1 : 0);
       spinImpulse = 1;
+      startLoop();
     }
   };
 
@@ -2589,22 +2804,73 @@ syncOrderLinks();
     camera.lookAt(0, 0.56, 0);
     root.userData.baseX = mobile ? 0 : 1.85;
     root.userData.baseY = mobile ? 1.02 : -0.24;
-    root.userData.scale = mobile ? 0.56 : 0.94;
+    root.userData.scale = mobile ? (w < 480 ? 0.49 : 0.56) : 0.94;
     root.userData.mobile = mobile;
     root.userData.screen = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.distanceTo(new THREE.Vector3(0, 0.56, 0));
   }
   layout();
-  addEventListener('resize', layout);
+  addEventListener('resize', () => { layout(); if (running) renderer.render(scene, camera); }, {passive: true});
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const clock = new THREE.Clock();
   let curRotY = -0.22, curOpen = 0;
 
+  // ---------- ZERO-GPU PAUSE ENGINE + AUTO-FPS SAFEGUARD ----------
+  function shouldRun(){
+    return !document.hidden && (scrollY < Math.max(1, innerHeight) * 1.12);
+  }
+  function stopLoop(){
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    running = false;
+  }
+  function startLoop(){
+    if (running || !shouldRun()) return;
+    running = true;
+    canvas.style.visibility = 'visible';
+    clock.getDelta(); // reset dt delta so there is zero jump on resume
+    rafId = requestAnimationFrame(tick);
+  }
+
+  addEventListener('scroll', () => {
+    if (!running && shouldRun()) startLoop();
+  }, {passive: true});
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopLoop();
+    else startLoop();
+  });
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    stopLoop();
+    document.body.classList.add('perf-lite');
+  });
+
   function tick(){
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
     const p = Math.min(scrollY / Math.max(1, innerHeight), 2.5);
+    const fade = Math.max(0, 1 - smooth(0.65, 1.08, p));
+
+    // Completely halt GPU rendering when jar is scrolled off-screen or tab is hidden!
+    if (fade <= 0.002 || document.hidden) {
+      canvas.style.opacity = '0';
+      canvas.style.visibility = 'hidden';
+      stopLoop();
+      return;
+    }
+
+    // Runtime mobile FPS safeguard: if averaging <18 FPS, lower pixelRatio to 1
+    if (isMobileTier && !dprDowngraded && dt > 0) {
+      fpsFrames++;
+      fpsSumDt += dt;
+      if (fpsFrames === 45) {
+        if ((fpsSumDt / fpsFrames) > 0.055) {
+          renderer.setPixelRatio(1);
+          dprDowngraded = true;
+        }
+      }
+    }
+
     tx += (mx - tx) * 0.05;
     ty += (my - ty) * 0.05;
 
@@ -2614,7 +2880,6 @@ syncOrderLinks();
     const targetOpen = Math.max(smooth(0.06, 0.68, p), forceOpen ? 0.92 : 0);
     curOpen += (targetOpen - curOpen) * 0.09;
 
-    // Position jar gracefully on desktop & fade out smoothly after hero
     root.position.x = root.userData.baseX * (1 - smooth(0, 0.95, p) * 0.65);
     root.position.y = root.userData.baseY + anim * Math.sin(t * 0.75) * 0.035 + (root.userData.mobile ? p * root.userData.screen * 1.05 : -p * 0.25);
     root.scale.setScalar(root.userData.scale);
@@ -2625,7 +2890,6 @@ syncOrderLinks();
     jar.rotation.y = curRotY + (reduce ? 0 : smooth(0, 1, 1 - spinImpulse) * Math.PI * 2);
     jar.rotation.x = 0.06 + ty * 0.05 + dragPitch;
 
-    // Unscrew lid by a full 360° (-2*PI) so the top medallion stays right-side-up when open!
     lid.position.y = LID_Y + curOpen * 0.88;
     lid.rotation.y = -curOpen * Math.PI * 2;
     lid.rotation.z = curOpen * 0.14;
@@ -2641,6 +2905,7 @@ syncOrderLinks();
         const s = THREE.MathUtils.lerp(m.scale.x, Math.max(u.s, 0.001), 0.09);
         m.scale.setScalar(s);
         m.visible = s > 0.01;
+        if (!m.visible) return;
         m.position.y = u.base.y + anim * Math.sin(t * u.sp + u.ph) * 0.12 + p * (0.35 + i * 0.12);
         m.position.x = u.base.x + tx * 0.18;
         if (!reduce) {
@@ -2655,14 +2920,13 @@ syncOrderLinks();
       });
     }
 
-    // Fade 3D canvas cleanly away before entering the editorial sections
-    const fade = Math.max(0, 1 - smooth(0.65, 1.08, p));
     canvas.style.opacity = fade.toFixed(3);
     renderer.render(scene, camera);
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
   }
-  tick();
-})();
+  if (current === 'olijf') window.__jar.setVariant('olijf');
+  else startLoop();
+}
 </script>
 </body>
 </html>
